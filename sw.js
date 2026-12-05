@@ -3,14 +3,17 @@
    Cosa fa:
    1) salva l'app (index.html) per aprirla anche senza internet
    2) salva la libreria pdf-lib, così il PDF si crea anche offline
+      e, dal primo uso, libreria e modelli del riconoscimento volto
    3) quando sei online mostra SEMPRE la versione più recente dell'app
    Per forzare un aggiornamento dopo una modifica: cambia VERSION.
    ===================================================================== */
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE_APP = 'sb-app-' + VERSION;   // pagina e file dell'app
 const CACHE_LIB = 'sb-lib-v1';           // librerie esterne (cambia solo se cambi versione pdf-lib)
 const PDF_LIB = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+const FACE_BASE = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/'; // stessa versione di face-engine.js
+const CACHE_FACE = 'sb-face-1.7.15';
 const APP_SHELL = ['./', 'index.html'];
 const NETWORK_TIMEOUT_MS = 4000;         // oltre questo tempo, in offline/rete lenta usa la copia salvata
 
@@ -33,7 +36,7 @@ self.addEventListener('install', (event) => {
 /* ---------- ACTIVATE: elimina le vecchie versioni della cache ---------- */
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = [CACHE_APP, CACHE_LIB];
+    const keep = [CACHE_APP, CACHE_LIB, CACHE_FACE];
     const names = await caches.keys();
     await Promise.all(names.filter((n) => !keep.includes(n)).map((n) => caches.delete(n)));
     await self.clients.claim(); // controlla subito le pagine già aperte
@@ -53,7 +56,10 @@ async function networkFirst(request) {
     if (response && response.ok) cache.put(request, response.clone());
     return response;
   } catch (e) {
-    return (await cache.match(request)) || (await cache.match('index.html')) || (await cache.match('./')) ||
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    if (request.mode !== 'navigate') return Response.error(); // mai dare la pagina al posto di uno script
+    return (await cache.match('index.html')) || (await cache.match('./')) ||
       new Response('Offline: apri l\'app almeno una volta con internet.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
 }
@@ -69,9 +75,9 @@ async function staleWhileRevalidate(request) {
   return cached || update;
 }
 
-// Copia salvata prima, rete solo se manca. Usata per pdf-lib (non cambia mai).
-async function cacheFirst(request) {
-  const cache = await caches.open(CACHE_LIB);
+// Copia salvata prima, rete solo se manca. Usata per le librerie a versione fissa.
+async function cacheFirst(request, cacheName = CACHE_LIB) {
+  const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
@@ -89,10 +95,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (request.url.startsWith(FACE_BASE)) {
+    event.respondWith(cacheFirst(request, CACHE_FACE));
+    return;
+  }
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // altri siti: gestione normale del browser
 
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' || url.pathname.endsWith('.js')) { // pagina e script sempre allineati
     event.respondWith(networkFirst(request));
   } else {
     event.respondWith(staleWhileRevalidate(request));

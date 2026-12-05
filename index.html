@@ -1,9 +1,10 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self' blob:;connect-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://cdn.jsdelivr.net; media-src 'self' blob: mediastream:; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self' blob:; worker-src 'self'; connect-src https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scout Basket Live Pro</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzBiMTIyMCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTUwIiBmaWxsPSIjZjk3MzE2Ii8+PGcgc3Ryb2tlPSIjN2MyZDEyIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTA2IDI1Nkg0MDZNMjU2IDEwNlY0MDZNMTUwIDE1MFEyNTYgMjU2IDE1MCAzNjJNMzYyIDE1MFEyNTYgMjU2IDM2MiAzNjIiLz48L2c+PC9zdmc+" type="image/svg+xml"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEO0lEQVR4nO3dsW0bQRRF0ZXhyAIcMHWiatSHS3ABilSAS3Af6sepAweOFDgYYLEgBUHkI/e/9+eeSDAgL+fvnVmCgXh3f3hYgEt9qn4ByEZAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQEyefqF2Dkz/d/R//y/PI6fnh6PB7U4deXPV6TvakDOi3m4t+dtqfpAlKi+eB/O1VMswR0o27ev9YMJfUPaM903rx074w6B1SYzlbvjHoGZJLOVteMugVkmM5Wv4z6BGSezlanjJp8Eh1UzyrxNZ+KP4Gib0ODoyj7BIquZxW9iuCAoud+JHctkY+w3HG/I/RxlncCtaxnFbe6sIDi5nuBrDUmBZQ1WUXQSmMCCprpVaSsNyOglGleV8SqAwKKmOON+K89ICA4cw/IfwvemvkErAMyn91unOfgG5Dz1PZnOw3fgBDBNCDbDVfIcyaOAXlOyoHhZBwDQhC7gAw3mRW3+dgFhCxeAbltL09WU/IKCHGMArLaWOZ8ZmUUEBK5BOSzpVKYTMwlIISyCMhkM8VxmJtFQMhFQJDUB+RwDucqn159QIhGQJAQECTFAZU/whuonSEnECQEBAkBQUJAkFQGxDvoaymcJCcQJAQECQFBQkCQEBAkd/eHh6pr//j2t+rS/fz8/bXkupxAkBAQJJWPMP8PEp9fXscPT4/uXypS9SUbnECQEBAkBAQJAUFCQJBUBhT37Xy2CifJCQQJAUFCQJAQECTFAfE+Wlc7Q04gSAgIEgKCpD4g3gYpyqdXHxCiERAkFgGVn8OhHOZmERByuQTksJmymEzMJSCEMgrIZEtF8JmVUUBI5BWQz8ZyZjUlr4AQxy4gq+1lyG0+dgEhi2NAbpvMh+FkHANaLCdVznMmpgEhhW9Anhuuiu00fANajKe2M+c5WAe0eM9uH+YTcA8I5gICMt+CN+W/9oCAloQ53kLEqjMCWkKmeUUp640JaMmZqS5opUkBLVGTvVjWGsMCWtLme6641bn//ew3jSn7/53ys8SlM+SdQKvQib8pdy3BAS3Jc9+KXkXkI2wr+nEWnc6QfQKtEu9E4ms+FX8CrYKOoh7pDH0CGswz6pTO0C2gwTCjfukMPQMaTDLqms7QOaChMKPe6Qz9AxrWe7lDSTN0s5oloNX27l4xpqmi2ZouoK2ju35WT9MWc6TyW5vRQJNPolGFgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEj+Axlx75t350i9AAAAAElFTkSuQmCC">
@@ -562,10 +563,18 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
       <div class="g-eyebrow">SCALIGERA BASKET · UNDER 14 GOLD</div>
       <h1 id="g-t">Benvenuto 👋</h1>
       <p class="g-sub" id="g-sub0">Inserisci il tuo codice per iniziare lo scouting.</p>
+      <label class="g-lab" for="g-pn">Nome profilo</label>
+      <div class="g-field"><span class="g-ico">👤</span><input id="g-pn" type="text" maxlength="20" placeholder="Facoltativo col codice" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>
       <label class="g-lab" for="g-in">Codice di accesso</label>
       <div class="g-field" data-eye><span class="g-ico">🔑</span><input id="g-in" type="password" placeholder="Scrivi o incolla il codice" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
       <div class="g-msg" aria-live="polite"></div>
       <button type="submit" class="g-go">Entra&nbsp;&nbsp;→</button>
+      <section class="g-face" aria-label="Accesso con il volto">
+        <div class="g-or"><span>oppure con il volto</span></div>
+        <button type="button" class="g-fb main" id="f-enter">🙂 Entra con il volto</button>
+        <div class="g-f2"><button type="button" class="g-fb" id="f-add">➕ Configura / Aggiungi volto</button><button type="button" class="g-fb" id="f-manage">👥 Volti salvati</button></div>
+        <p class="g-https">🔒 Su iPad e telefono la fotocamera richiede HTTPS (es. GitHub Pages). Le immagini restano sul dispositivo.</p>
+      </section>
       <div class="g-chips"><span>📊 Statistiche live</span><span>📄 Referto PDF</span><span>📴 Anche offline</span></div>
       <div class="g-sec"><i></i>Accesso protetto · resta salvato</div><div class="g-foot">by Riccardo Zanardelli e Stefano Zanardelli</div>
     </form>
@@ -662,7 +671,7 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   Array.prototype.forEach.call(g.querySelectorAll('.g-field[data-eye]'),function(f){var b=document.createElement('button');b.type='button';b.className='g-eye';b.setAttribute('aria-label','Mostra o nascondi');b.innerHTML=EYE;b.onclick=function(){var i=f.querySelector('input'),s=i.type==='password';i.type=s?'text':'password';b.querySelector('.sl').style.display=s?'':'none';i.focus()};f.appendChild(b)});
   function msg(t){var m=g.querySelector('.g-v[data-v="'+g.dataset.v+'"] .g-msg');if(m)m.textContent=t||''}
   function view(v){msg('');card.classList.remove('err');g.dataset.v=v;
-    setTimeout(function(){var i=g.querySelector('.g-v[data-v="'+v+'"] input');i&&i.focus()},120)}
+    setTimeout(function(){var i=v==='code'?$('g-in'):g.querySelector('.g-v[data-v="'+v+'"] input');i&&i.focus()},120)}
   function bad(t){msg(t);card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake','err')}
   var fails=0,until=0;function locked(){if(Date.now()<until){bad('Troppi tentativi. Riprova tra '+Math.ceil((until-Date.now())/1000)+' s');return true}return false}
   function fail(t){fails++;if(fails%5==0)until=Date.now()+30000;bad(t)}
@@ -683,7 +692,7 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
     code:function(e){e.preventDefault();var f=e.target,i=$('g-in'),val=i.value.trim();if(!val||locked())return false;busy(f,1);
       parseCode(val).then(function(nm){
         if(nm){login({n:nm,c:val,r:'user'});return}
-        return derive(val).then(function(x){if(x===HASH){pend=val;$('g-nm').value=ls('sb_last')||'';view('name')}else fail('Codice errato. Riprova.');i.select&&i.select()})
+        return derive(val).then(function(x){if(x===HASH){var pn=$('g-pn').value.trim().replace(/\s+/g,' ');if(pn.length>=2){login({n:pn,c:val,r:'user'});return}pend=val;$('g-nm').value=ls('sb_last')||'';view('name')}else fail('Codice errato. Riprova.');i.select&&i.select()})
       }).catch(function(){msg('Serve una connessione HTTPS per verificare il codice.')}).then(function(){busy(f,0)});return false},
     name:function(e){e.preventDefault();var n=$('g-nm').value.trim().replace(/\s+/g,' ');if(n.length<2){bad('Scrivi almeno 2 lettere.');return false}login({n:n,c:pend||'',r:'user'});pend=null;return false},
     devpw:function(e){e.preventDefault();var f=e.target,i=$('g-dp');if(!i.value||locked())return false;busy(f,1);
@@ -696,6 +705,12 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
     newu:function(e){e.preventDefault();var f=e.target,n=$('g-un').value.trim().replace(/-/g,'');if(!devOK)return false;if(n.length<2){bad('Scrivi almeno 2 lettere.');return false}
       busy(f,1,'GENERO…');mkCode(n).then(function(c){var a=users();a.unshift({n:n.replace(/\s+/g,' '),c:c});ls('sb_users',JSON.stringify(a.slice(0,50)));var r=$('g-res');r.innerHTML='';var t=document.createElement('div');t.textContent='Codice per '+n+':';var cd=document.createElement('code');cd.textContent=c;var cp=document.createElement('button');cp.type='button';cp.className='g-cp';cp.textContent='📋 Copia codice';cp.onclick=function(){sbCopy(c).then(function(o){cp.textContent=o?'✓ Copiato':'Copia non riuscita'})};var sm=document.createElement('small');sm.textContent='Dagli l’app e questo codice: lo scrive nella schermata di accesso ed entra col suo nome.';r.appendChild(t);r.appendChild(cd);r.appendChild(cp);if(navigator.share){var sh=document.createElement('button');sh.type='button';sh.className='g-cp';sh.style.background='#2563eb';sh.textContent='📤 Condividi';sh.onclick=function(){navigator.share({title:'Tabellino Zanardelli',text:'Il tuo codice di accesso per '+n+': '+c}).catch(function(){})};r.appendChild(sh)}r.appendChild(sm);r.style.display='block';$('g-un').value='';renderUsers()}).then(function(){busy(f,0)});return false}
   };
+  /* ponte per l'accesso con il volto (face-ui.js) */
+  window.sbAuth={
+    check:function(val){return parseCode(val).then(function(nm){return derive(val).then(function(k){if(nm)return{r:'user',n:nm,k:k};if(k===HASH)return{r:'user',n:null,k:k};if(k===devHash())return{r:'dev',n:null,k:k};return null})})},
+    login:function(p){fails=0;login({n:p.name,c:'',r:p.role==='dev'?'dev':'user'})},
+    locked:locked,bad:bad,fail:fail
+  };
   window.sbOpenDev=function(){var u=window.sbUser();if(!u||u.r!=='dev')return;devOK=false;g.dataset.app='1';show('devpw')};
   g.addEventListener('input',function(){msg('');card.classList.remove('err')});
   (function(){var h=new Date().getHours(),sal=h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera',n=ls('sb_last');$('g-t').textContent=(n?sal+', '+n:sal)+' 👋';$('g-sub0').textContent=n?'Bentornato! Inserisci il tuo codice per continuare.':'Inserisci il tuo codice per iniziare lo scouting.'})();
@@ -703,6 +718,435 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   if(ok())return;
   /* appare solo dopo la splash animata */
   var t=setInterval(function(){if(!document.getElementById('splash')){clearInterval(t);show('code');setTimeout(function(){var i=$('g-in');i&&i.focus()},300)}},100);
+})();
+</script>
+<style>
+#gate .g-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
+#gate .g-or::before,#gate .g-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+#gate .g-fb{width:100%;min-height:46px;padding:8px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:800}
+#gate .g-fb.main{min-height:54px;border:none;font-size:16px;font-weight:900;background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 10px 24px rgba(37,99,235,.35)}
+#gate .g-fb:active{transform:scale(.97)}#gate .g-fb:disabled{opacity:.6}
+#gate .g-f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#gate .g-https{margin-top:10px;font-size:11px;line-height:1.4;color:#8493ab}
+@media (max-height:900px){#gate .g-v[data-v="code"] .g-chips{display:none}#gate[data-v="code"] .g-logow{display:none}}
+#fc{display:none;position:fixed;inset:0;z-index:10500;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(2,6,23,.86);color:#f8fafc}
+#fc.open{display:flex}#fc [hidden]{display:none!important}
+#fc .fc-card{width:100%;max-width:440px;max-height:100%;overflow-y:auto;padding:16px;border-radius:26px;background:#0f172a;border:1px solid rgba(255,255,255,.16);text-align:center}
+#fc .fc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;text-align:left}
+#fc h2{font-size:19px;font-weight:900;word-break:break-word}
+#fc button{min-height:46px;padding:10px 14px;border:none;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:800}
+#fc button:disabled{opacity:.55}
+#fc #fc-x{flex:none;width:46px;padding:0;font-size:18px}
+#fc[data-panel="cam"] .fc-man,#fc[data-panel="man"] .fc-cam{display:none}
+#fc .fc-view{position:relative;height:min(52vh,52dvh,420px);min-height:170px;border-radius:20px;overflow:hidden;background:#020617}
+#fc video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0}
+#fc.live video{opacity:1}
+#fc .fc-oval{display:none;position:absolute;left:50%;top:50%;height:80%;aspect-ratio:3/4;transform:translate(-50%,-50%);border:3px dashed rgba(251,146,60,.85);border-radius:50%;pointer-events:none}
+#fc.live .fc-oval{display:block}
+#fc #fc-status{min-height:44px;margin:12px 0;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.07);font-size:14px;font-weight:800;line-height:1.4}
+#fc #fc-status[data-kind="ok"]{background:rgba(34,197,94,.22);color:#bbf7d0}
+#fc #fc-status[data-kind="warn"]{background:rgba(245,158,11,.2);color:#fde68a}
+#fc #fc-status[data-kind="bad"]{background:rgba(244,63,94,.2);color:#fecdd3}
+#fc .fc-btns{display:flex;flex-wrap:wrap;gap:8px}#fc .fc-btns button{flex:1 1 130px}
+#fc #fc-shot,#fc #fc-retry{background:linear-gradient(180deg,#fb923c,#ea580c)}
+#fc #fc-done{background:#16a34a}
+#fc label{display:block;margin:0 2px 6px;text-align:left;font-size:12px;font-weight:800;color:#cbd5e1}
+#fc #fc-auth{width:100%;height:50px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:#020617;color:#fff;font-size:16px}
+#fc #fc-man-msg{margin-top:8px;font-size:13px;font-weight:800;color:#fda4af}
+#fc .fc-row{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);text-align:left}
+#fc .fc-row div{flex:1;min-width:0}#fc .fc-row b{display:block;word-break:break-word}#fc .fc-row small{font-size:12px;color:#94a3b8}
+#fc .fc-row button{font-size:12px;padding:8px 10px}#fc .fc-row .del{background:#b91c1c}
+#fc .fc-empty{margin-top:14px;font-size:13px;color:#94a3b8}
+#fc .fc-thr{margin-top:16px}#fc #fc-thr{width:100%;height:32px;accent-color:#fb923c}
+#fc .fc-thr small{display:block;text-align:left;font-size:11px;color:#94a3b8}
+</style>
+<div id="fc" role="dialog" aria-modal="true" aria-labelledby="fc-title" data-panel="cam">
+  <div class="fc-card">
+    <div class="fc-head"><h2 id="fc-title">Volto</h2><button type="button" id="fc-x" aria-label="Chiudi">✕</button></div>
+    <div class="fc-cam">
+      <div class="fc-view"><video id="fc-video" autoplay muted playsinline></video><div class="fc-oval"></div></div>
+      <p id="fc-status" aria-live="polite"></p>
+      <div class="fc-btns">
+        <button type="button" id="fc-shot" hidden>📸 Scatta</button>
+        <button type="button" id="fc-done" hidden>✓ Salva ora</button>
+        <button type="button" id="fc-retry" hidden>↻ Riprova</button>
+        <button type="button" id="fc-usepw">🔑 Usa la password</button>
+      </div>
+    </div>
+    <div class="fc-man">
+      <label for="fc-auth">Codice o password sviluppatore (serve per modificare)</label>
+      <input id="fc-auth" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <p id="fc-man-msg" aria-live="polite"></p>
+      <div id="fc-list"></div>
+      <div class="fc-thr"><label for="fc-thr">Soglia di somiglianza: <span id="fc-thr-v"></span></label><input id="fc-thr" type="range"><small>Più bassa = più severa. Se non ti riconosce, aggiungi campioni prima di alzarla.</small></div>
+    </div>
+  </div>
+</div>
+<script>
+/* =====================================================================
+   FaceEngine - fotocamera + riconoscimento + salvataggio dei volti.
+   Non tocca l'interfaccia. Tutto gira nel browser: da internet si scaricano
+   solo libreria e modelli, nessuna immagine viene inviata.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var BASE = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/';
+  var KEY = 'sb_faces_v1', THR_KEY = 'sb_face_thr';
+  var THR = { min: 0.35, max: 0.55, def: 0.48 };   // distanza: più bassa = più severo
+  var MARGIN = 0.05;          // distacco minimo dal secondo profilo più simile
+  var MAX_SAMPLES = 12;
+
+  var ready = null, stream = null, video = null, generation = 0;
+
+  /* ---------- libreria e modelli (caricati solo al primo uso) ---------- */
+  function loadScript() {
+    if (window.faceapi) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = BASE + 'dist/face-api.js';
+      s.crossOrigin = 'anonymous';
+      s.onload = resolve;
+      s.onerror = function () { s.remove(); reject(named('LoadError')); };
+      document.head.appendChild(s);
+    });
+  }
+  function load() {
+    if (!ready) {
+      ready = loadScript().then(function () {
+        var n = window.faceapi.nets, url = BASE + 'model';
+        return Promise.all([
+          n.tinyFaceDetector.loadFromUri(url),
+          n.faceLandmark68Net.loadFromUri(url),
+          n.faceRecognitionNet.loadFromUri(url)
+        ]);
+      }).catch(function (e) { ready = null; console.error(e); throw named('LoadError'); });
+    }
+    return ready;
+  }
+
+  /* ---------- fotocamera ---------- */
+  function named(name) { var e = new Error(name); e.name = name; return e; }
+
+  function startCamera(el) {
+    stopCamera();
+    if (!window.isSecureContext) return Promise.reject(named('InsecureError'));
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(named('UnsupportedError'));
+    var mine = ++generation;
+    return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(function (s) {
+      // chiusa mentre Safari chiedeva il permesso: spegni subito
+      if (mine !== generation) { s.getTracks().forEach(function (t) { t.stop(); }); throw named('CancelledError'); }
+      stream = s; video = el;
+      el.muted = true;
+      el.setAttribute('playsinline', '');
+      el.srcObject = s;
+      return Promise.resolve(el.play()).catch(function (e) { stopCamera(); throw e; });
+    });
+  }
+  function stopCamera() {
+    generation++;
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+    if (video) { video.pause(); video.srcObject = null; video = null; }
+  }
+
+  function errorMessage(e) {
+    switch (e && e.name) {
+      case 'InsecureError': return 'La fotocamera funziona solo con HTTPS (es. GitHub Pages). Usa il codice.';
+      case 'UnsupportedError': return 'Questo browser non permette di usare la fotocamera. Apri l’app in Safari o Chrome aggiornati.';
+      case 'NotAllowedError':
+      case 'SecurityError': return 'Permesso fotocamera negato. Su iPad/iPhone: Impostazioni › Safari › Fotocamera › Consenti, poi ricarica la pagina.';
+      case 'NotFoundError':
+      case 'OverconstrainedError': return 'Nessuna fotocamera frontale trovata su questo dispositivo.';
+      case 'NotReadableError':
+      case 'AbortError': return 'Fotocamera occupata: chiudi le altre app che la usano (FaceTime, Zoom…) e riprova.';
+      case 'LoadError': return 'Non riesco a scaricare il riconoscimento facciale. La prima volta serve internet.';
+      case 'StorageError': return 'Impossibile salvare: memoria del browser piena o bloccata (navigazione privata?).';
+      default: return 'Errore della fotocamera o del riconoscimento. Riprova o usa il codice.';
+    }
+  }
+
+  /* ---------- rilevamento ---------- */
+  function detect(el) {
+    var api = window.faceapi;
+    if (!el.videoWidth) return Promise.resolve([]);
+    return api.detectAllFaces(el, new api.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.5 }))
+      .withFaceLandmarks().withFaceDescriptors()
+      .then(function (list) {
+        return list.map(function (f) {
+          return {
+            size: f.detection.box.width / el.videoWidth,
+            descriptor: Array.from(f.descriptor, function (x) { return Math.round(x * 1e5) / 1e5; })
+          };
+        });
+      });
+  }
+  function distance(a, b) {
+    for (var i = 0, s = 0; i < a.length; i++) s += (a[i] - b[i]) * (a[i] - b[i]);
+    return Math.sqrt(s);
+  }
+  function profileDistance(p, d) {
+    return Math.min.apply(null, p.samples.map(function (s) { return distance(s, d); }));
+  }
+
+  /* ---------- salvataggio: {version, profiles:[{id,name,role,owner,samples}]} ---------- */
+  function validSample(s) { return Array.isArray(s) && s.length === 128 && s.every(Number.isFinite); }
+  function list() {
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY));
+      return data.profiles.filter(function (p) { return p && p.name && Array.isArray(p.samples) && p.samples.length && p.samples.every(validSample); });
+    } catch (e) { return []; }
+  }
+  function write(profiles) {
+    try { localStorage.setItem(KEY, JSON.stringify({ version: 1, profiles: profiles })); }
+    catch (e) { throw named('StorageError'); }
+  }
+  function find(name) {
+    var n = name.toLowerCase();
+    return list().filter(function (p) { return p.name.toLowerCase() === n; })[0] || null;
+  }
+  function addSamples(info, samples) {
+    var all = list(), n = info.name.toLowerCase();
+    var p = all.filter(function (x) { return x.name.toLowerCase() === n; })[0];
+    if (!p) {
+      p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name: info.name, role: info.role, owner: info.owner, samples: [] };
+      all.push(p);
+    }
+    p.samples = p.samples.concat(samples).slice(-MAX_SAMPLES);
+    write(all);
+    return p;
+  }
+  function remove(id) { write(list().filter(function (p) { return p.id !== id; })); }
+
+  function clamp(v) { return Math.min(THR.max, Math.max(THR.min, v)); }
+  function getThreshold() {
+    var v = NaN;
+    try { v = parseFloat(localStorage.getItem(THR_KEY)); } catch (e) {}
+    return Number.isFinite(v) ? clamp(v) : THR.def;
+  }
+  function setThreshold(v) { try { localStorage.setItem(THR_KEY, String(clamp(v))); } catch (e) {} }
+
+  /* Ritorna {profile, distance} solo se il volto è abbastanza simile e non ambiguo. */
+  function match(descriptor) {
+    var r = list().map(function (p) { return { profile: p, distance: profileDistance(p, descriptor) }; })
+      .sort(function (a, b) { return a.distance - b.distance; });
+    if (!r.length || r[0].distance > getThreshold()) return null;
+    if (r[1] && r[1].distance - r[0].distance < MARGIN) return null;
+    return r[0];
+  }
+
+  window.FaceEngine = {
+    load: load, startCamera: startCamera, stopCamera: stopCamera, errorMessage: errorMessage,
+    detect: detect, distance: distance, match: match,
+    list: list, find: find, addSamples: addSamples, remove: remove,
+    threshold: THR, getThreshold: getThreshold, setThreshold: setThreshold
+  };
+})();
+</script>
+<script>
+/* =====================================================================
+   Interfaccia del riconoscimento volto. Usa FaceEngine (fotocamera/AI)
+   e sbAuth (verifica codice e accesso, definito nella pagina).
+   ===================================================================== */
+(function () {
+  'use strict';
+  var E = window.FaceEngine, A = window.sbAuth;
+  function $(id) { return document.getElementById(id); }
+  var box = $('fc'), video = $('fc-video');
+  var session = 0, timer = null, mode = null, retry = null;
+  var SCAN_MS = 15000, NEEDED = 3;
+  var POSES = ['Guarda dritto nella fotocamera', 'Gira leggermente il viso a sinistra', 'Gira leggermente il viso a destra'];
+
+  function status(text, kind) { var s = $('fc-status'); if (s.textContent !== text) s.textContent = text; s.dataset.kind = kind || ''; }
+  function show(panel, title) {
+    box.classList.add('open'); box.dataset.panel = panel; $('fc-title').textContent = title;
+  }
+  function camButtons(o) {
+    $('fc-shot').hidden = !o.shot; $('fc-done').hidden = !o.done; $('fc-retry').hidden = !o.retry;
+  }
+  function stop() { session++; clearTimeout(timer); E.stopCamera(); box.classList.remove('live'); }
+  function close() { stop(); mode = null; retry = null; box.classList.remove('open'); $('fc-auth').value = ''; $('fc-man-msg').textContent = ''; }
+
+  /* Avvia fotocamera e modelli. Chiama then(id) solo se la finestra è ancora aperta. */
+  function openCamera(title, then) {
+    stop();
+    var id = session;
+    show('cam', title); camButtons({});
+    status('Attivo la fotocamera…');
+    E.startCamera(video).then(function () {
+      if (id !== session) return;
+      box.classList.add('live');
+      status('Preparo il riconoscimento… (la prima volta può richiedere qualche secondo)');
+      return E.load().then(function () { if (id === session) then(id); });
+    }).catch(function (e) { if (id === session) failed(e); });
+  }
+  function failed(e) {
+    stop(); console.error(e);
+    status(E.errorMessage(e), 'bad'); camButtons({ retry: true });
+  }
+
+  /* ---------- Entra con il volto ---------- */
+  function scan() {
+    if (A.locked()) { close(); return; }
+    if (!E.list().length) { A.bad('Nessun volto salvato. Scrivi nome e codice, poi tocca «Configura volto».'); return; }
+    mode = 'scan'; retry = scan;
+    openCamera('Entra con il volto', function (id) {
+      var end = Date.now() + SCAN_MS, last = null, streak = 0, seen = false;
+      status('Inquadra il viso…');
+      (function tick() {
+        if (id !== session) return;
+        if (Date.now() > end) {
+          stop();
+          status(seen ? 'Volto non riconosciuto, riprova o usa la password.' : 'Nessun viso rilevato. Riprova o usa la password.', 'bad');
+          camButtons({ retry: true });
+          if (seen) A.fail('Volto non riconosciuto, riprova o usa la password.');
+          return;
+        }
+        E.detect(video).then(function (faces) {
+          if (id !== session) return;
+          var hit = faces.length === 1 ? E.match(faces[0].descriptor) : null;
+          if (!faces.length) status('Inquadra il viso…');
+          else if (faces.length > 1) status('Vedo più persone: inquadra un solo viso.', 'warn');
+          else if (!hit) { seen = true; status('Volto non riconosciuto, riprova o usa la password.', 'warn'); }
+          if (hit) {
+            streak = hit.profile.id === last ? streak + 1 : 1; last = hit.profile.id;
+            status('Verifico… resta fermo');
+          } else { streak = 0; last = null; }
+          if (streak >= NEEDED) {       // più letture concordi prima di far entrare
+            stop();
+            var done = session;
+            status('Volto riconosciuto: ' + hit.profile.name, 'ok');
+            timer = setTimeout(function () { if (done === session) { close(); A.login(hit.profile); } }, 900);
+            return;
+          }
+          timer = setTimeout(tick, 250);
+        }).catch(function (e) { if (id === session) failed(e); });
+      })();
+    });
+  }
+
+  /* ---------- Configura / aggiungi volto ---------- */
+  function canEdit(profile, auth) { return auth.r === 'dev' || profile.owner === auth.k; }
+
+  function verify(secret) {
+    if (A.locked()) return Promise.reject(new Error('Troppi tentativi. Attendi qualche secondo.'));
+    if (!secret) return Promise.reject(new Error('Serve il tuo codice (o la password sviluppatore).'));
+    return A.check(secret).catch(function () { throw new Error('Serve una connessione HTTPS per verificare il codice.'); })
+      .then(function (auth) {
+        if (!auth) { A.fail('Codice errato. Riprova.'); throw new Error('Codice errato. Riprova.'); }
+        return auth;
+      });
+  }
+
+  function enroll(name, auth) {
+    var existing = E.find(name);
+    if (existing && !canEdit(existing, auth)) throw new Error('Il profilo «' + existing.name + '» è protetto: usa il codice con cui è stato creato o la password sviluppatore.');
+    var info = { name: existing ? existing.name : name, role: auth.r, owner: auth.k };
+    mode = 'enroll'; retry = function () { enroll(info.name, auth); };
+    openCamera('Volto di ' + info.name, function (id) {
+      var shots = [];
+      function prompt(note) {
+        status((note ? note + ' ' : '') + POSES[shots.length] + ', poi tocca «Scatta».', note ? 'warn' : '');
+        $('fc-shot').textContent = '📸 Scatta (' + (shots.length + 1) + ' di ' + POSES.length + ')';
+        $('fc-shot').disabled = false;
+        camButtons({ shot: true, done: shots.length > 0 });
+      }
+      function save() {
+        try {
+          var p = E.addSamples(info, shots);
+          stop(); camButtons({});
+          status('Volto salvato per ' + p.name + ' (campioni totali: ' + p.samples.length + ').', 'ok');
+          var done = session;
+          timer = setTimeout(function () { if (done === session) close(); }, 1600);
+        } catch (e) { failed(e); }
+      }
+      $('fc-done').onclick = save;
+      $('fc-shot').onclick = function () {
+        $('fc-shot').disabled = true; $('fc-done').hidden = true; status('Analizzo…');
+        E.detect(video).then(function (faces) {
+          if (id !== session) return;
+          if (!faces.length) return prompt('Non vedo il viso.');
+          if (faces.length > 1) return prompt('Una persona alla volta.');
+          if (faces[0].size < 0.2) return prompt('Avvicinati un po’.');
+          var d = faces[0].descriptor;
+          if (shots.length && E.distance(shots[0], d) > 0.6) return prompt('Sembra un viso diverso.');
+          var other = E.match(d);
+          if (other && other.profile.name.toLowerCase() !== info.name.toLowerCase()) return prompt('Questo volto è già salvato come «' + other.profile.name + '».');
+          shots.push(d);
+          if (shots.length >= POSES.length) save(); else prompt();
+        }).catch(function (e) { if (id === session) failed(e); });
+      };
+      prompt();
+    });
+  }
+
+  function enrollFromLogin() {
+    var secret = $('g-in').value.trim(), typed = cleanName($('g-pn').value);
+    if (!secret) { A.bad('Per salvare un volto scrivi prima il codice (o la password sviluppatore).'); $('g-in').focus(); return; }
+    var btn = $('f-add'); btn.disabled = true;
+    verify(secret).then(function (auth) {
+      var name = typed || auth.n || (auth.r === 'dev' ? 'Riccardo' : '');
+      if (name.length < 2) { A.bad('Scrivi il nome del profilo (almeno 2 lettere).'); $('g-pn').focus(); return; }
+      enroll(name, auth);
+    }).catch(function (e) { A.bad(e.message); }).then(function () { btn.disabled = false; });
+  }
+  function cleanName(n) { return n.trim().replace(/\s+/g, ' ').slice(0, 20); }
+
+  /* ---------- Gestione profili ---------- */
+  function manMsg(t) { $('fc-man-msg').textContent = t || ''; }
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
+  function render() {
+    var L = $('fc-list'), all = E.list();
+    L.textContent = '';
+    if (!all.length) L.appendChild(el('p', 'Nessun volto salvato su questo dispositivo.', 'fc-empty'));
+    all.forEach(function (p) {
+      var row = el('div', '', 'fc-row'), info = el('div');
+      info.appendChild(el('b', p.name));
+      info.appendChild(el('small', (p.role === 'dev' ? 'Sviluppatore · ' : '') + 'campioni: ' + p.samples.length));
+      var add = el('button', '＋ Campione'), del = el('button', 'Elimina', 'del'), sure = false;
+      add.type = del.type = 'button';
+      function withAuth(action) {
+        manMsg('Verifico…');
+        verify($('fc-auth').value.trim()).then(function (auth) {
+          if (box.dataset.panel !== 'man' || !box.classList.contains('open')) return;
+          if (!canEdit(p, auth)) throw new Error('Per «' + p.name + '» usa il codice con cui è stato creato o la password sviluppatore.');
+          manMsg(''); action(auth);
+        }).catch(function (e) { manMsg(e.message); });
+      }
+      add.onclick = function () { withAuth(function (auth) { enroll(p.name, auth); }); };
+      del.onclick = function () {
+        if (!sure) { sure = true; del.textContent = 'Confermi?'; return; }
+        withAuth(function () { try { E.remove(p.id); render(); } catch (e) { manMsg(E.errorMessage(e)); } });
+      };
+      row.appendChild(info); row.appendChild(add); row.appendChild(del); L.appendChild(row);
+    });
+  }
+  function showThreshold() {
+    var v = E.getThreshold();
+    $('fc-thr-v').textContent = v.toFixed(2) + (v <= 0.42 ? ' · severa' : v >= 0.52 ? ' · permissiva' : ' · equilibrata');
+  }
+  function manage() {
+    stop(); mode = 'man'; show('man', 'Volti salvati'); manMsg('');
+    $('fc-auth').value = $('g-in').value;
+    var r = $('fc-thr'); r.min = E.threshold.min; r.max = E.threshold.max; r.step = 0.01; r.value = E.getThreshold();
+    showThreshold(); render();
+  }
+
+  /* ---------- collegamenti ---------- */
+  $('f-enter').onclick = scan;
+  $('f-add').onclick = enrollFromLogin;
+  $('f-manage').onclick = manage;
+  $('fc-x').onclick = close;
+  $('fc-usepw').onclick = function () { close(); $('g-in').focus(); };
+  $('fc-retry').onclick = function () { if (retry) retry(); };
+  $('fc-thr').oninput = function () { E.setThreshold(parseFloat(this.value)); showThreshold(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+  // app in secondo piano o pagina chiusa: fotocamera sempre spenta
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && (mode === 'scan' || mode === 'enroll') && box.classList.contains('open')) {
+      stop(); status('Fotocamera spenta. Tocca «Riprova» per riattivarla.'); camButtons({ retry: true });
+    }
+  });
+  window.addEventListener('pagehide', close);
 })();
 </script>
 <!-- ===== FINE SCHERMATA DI ACCESSO ===== -->

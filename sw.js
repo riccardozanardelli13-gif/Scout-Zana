@@ -1,4 +1,3 @@
-
 /* =====================================================================
    Service Worker - Scout Basket Live Pro
    Cosa fa:
@@ -9,7 +8,7 @@
    Per forzare un aggiornamento dopo una modifica: cambia VERSION.
    ===================================================================== */
 
-const VERSION = 'v35';
+const VERSION = 'v36';
 const CACHE_APP = 'sb-app-' + VERSION;   // pagina e file dell'app
 const CACHE_LIB = 'sb-lib-v1';           // librerie esterne (cambia solo se cambi versione pdf-lib)
 const PDF_LIB = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';

@@ -1406,7 +1406,9 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button type="button" class="fb" style="background:#dc2626" onclick="exportPlayersPdf()">📄 ESPORTA PDF</button><button type="button" class="fb" style="background:#475569" onclick="closeM('pl-b')">CHIUDI</button></div>
 </div></div>
 
-<div id="exp-b" class="mb" onclick="closeM('exp-b')"><div class="md sm" onclick="event.stopPropagation()" style="text-align:center"><b style="font-size:19px">Esportare anche i dati giocatore?</b><div style="font-size:13px;margin:8px 0 16px;opacity:.8;line-height:1.4">Con «Sì» ricevi, oltre alla partita, un PDF a parte con numeri e grafici di ogni giocatore, con le squadre ben separate.</div><div style="display:flex;flex-direction:column;gap:10px"><button type="button" class="fb" style="background:#16a34a" onclick="expChoice(true)">SÌ, ESPORTA ANCHE I GIOCATORI</button><button type="button" class="fb" style="background:#2563eb" onclick="expChoice(false)">NO, SOLO LA PARTITA</button><button type="button" class="fb" style="background:#475569" onclick="closeM('exp-b')">ANNULLA</button></div></div></div>
+<div id="exp-b" class="mb" onclick="closeM('exp-b')"><div class="md sm" onclick="event.stopPropagation()" style="text-align:center"><b style="font-size:19px">Esporta partita</b><div id="exp-q" style="font-size:13px;margin:8px 0 14px;opacity:.8;line-height:1.4">Vuoi esportare anche i dati giocatore? Con «Sì» ricevi un PDF a parte con numeri e grafici di ogni giocatore, con le squadre separate.</div><div style="display:flex;flex-direction:column;gap:10px"><button type="button" id="exp-yes" class="fb" style="background:#16a34a" onclick="expChoice(true)">SÌ, ESPORTA ANCHE I GIOCATORI</button><button type="button" class="fb" style="background:#2563eb" onclick="expChoice(false)">NO, SOLO LA PARTITA</button><div style="font-size:11px;font-weight:800;opacity:.6;margin:2px 0">OPPURE, SENZA PDF</div><button type="button" class="fb" style="background:#7c3aed" onclick="expLink()">🔗 REPORT ONLINE (LINK)</button><button type="button" class="fb" style="background:#475569" onclick="closeM('exp-b')">ANNULLA</button></div></div></div>
+
+<div id="lk-b" class="mb" onclick="closeM('lk-b')"><div class="md sm" onclick="event.stopPropagation()" style="text-align:center"><b style="font-size:19px">Report pronto 🔗</b><div style="font-size:13px;margin:8px 0 10px;opacity:.8;line-height:1.4">Chi apre il link vede tutta la partita (squadre, giocatori, tabelle e grafici) e può salvarla in PDF da lì. Non serve il codice di accesso.</div><input id="lk-in" readonly onclick="this.select()" style="width:100%;padding:10px;border:2px solid var(--bd);border-radius:12px;background:transparent;font-size:12px;color:inherit"><div id="lk-n" style="font-size:11px;opacity:.6;margin:6px 0 12px"></div><div style="display:flex;flex-direction:column;gap:10px"><button type="button" class="fb" style="background:#16a34a" onclick="lkShare()">📤 CONDIVIDI LINK</button><button type="button" class="fb" style="background:#2563eb" onclick="lkOpen()">👁 APRI REPORT</button><button type="button" class="fb" style="background:#7c3aed" onclick="lkCopy()">📋 COPIA LINK</button><button type="button" class="fb" style="background:#475569" onclick="closeM('lk-b')">CHIUDI</button></div></div></div>
 
 <div id="pd-b" class="mb" onclick="if(event.target==this)closeM('pd-b')"><div class="md"><div id="pd-body"></div></div></div>
 
@@ -1903,10 +1905,21 @@ async function buildPdf(){const{PDFDocument,StandardFonts,rgb}=PDFLib;const doc=
   const per=Math.floor((H-84-28-50)/20);
   for(let pi=0;pi==0||pi*per<lines.length;pi++){pg=doc.addPage([W,H]);if(pi==0)T('TABELLINO',W/2-wd('TABELLINO',24)/2,60,24);const ch=lines.slice(pi*per,(pi+1)*per),y0=pi==0?84:40;R(M,y0,CW,ch.length*20+28);ch.forEach((l,i)=>T(l.t,M+14,y0+28+i*20,12,l.b?MB:M2))}
   return await doc.save()}
-function exportPDF(){closeMenu();if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}
-  if(!allPlayers().length){runExport(false);return}
-  $('exp-b').classList.add('open')}
-function expChoice(yes){closeM('exp-b');runExport(yes)}
+function exportPDF(){closeMenu();const has=allPlayers().length>0;$('exp-yes').style.display=has?'':'none';$('exp-q').textContent=has?'Vuoi esportare anche i dati giocatore? Con «Sì» ricevi un PDF a parte con numeri e grafici di ogni giocatore, con le squadre separate.':'Scegli come esportare la partita.';$('exp-b').classList.add('open')}
+function expChoice(yes){closeM('exp-b');if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}runExport(yes)}
+/* ===== report online: i dati viaggiano dentro il link (nessun server) ===== */
+function reportData(){const mt=i=>$(i).value.trim(),o={v:1,m:{r:mt('meta-r'),c:mt('meta-camp'),d:mt('meta-data'),g:mt('meta-gara')},t:{},L:[]};
+  ['casa','ospiti'].forEach(t=>{const x=th(t);o.t[t]={n:S[t].name||t.toUpperCase(),b:x.tab,x:x.txt,c:chCol(t),co:(S[t].coach||'').trim(),as:(S[t].assistant||'').trim(),p:named(t).map(p=>[p.number,p.name,p.captain?1:0,p.starter?1:0,p.ev.map(e=>e.k+Math.max(0,QS.indexOf(e.q)))])}});
+  LOG.forEach(l=>{if(l.gain&&!l.c)o.L.push([l.t=='casa'?0:1,l.gain])});return o}
+async function packData(o){let b=new TextEncoder().encode(JSON.stringify(o)),z='j';
+  if(window.CompressionStream){try{b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z='z'}catch(e){}}
+  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+  return z+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function reportUrl(){const base=location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/,'');return base+'report.html#r='+encodeURIComponent(await packData(reportData()))}
+async function expLink(){closeM('exp-b');try{const u=await reportUrl();$('lk-in').value=u;$('lk-n').textContent=location.protocol.startsWith('http')?'':'⚠️ Apri l\'app da internet (https) perché il link funzioni anche per gli altri.';$('lk-b').classList.add('open')}catch(e){console.error(e);alert('Non sono riuscito a creare il link.')}}
+function lkCopy(){const u=$('lk-in').value;(window.sbCopy?sbCopy(u):Promise.resolve(false)).then(ok=>{if(ok)toast('Link copiato');else{$('lk-in').select();alert('Non riesco a copiare: tieni premuto sul link e copialo')}})}
+function lkShare(){const u=$('lk-in').value;if(navigator.share){navigator.share({title:S.casa.name+' - '+S.ospiti.name,url:u}).catch(()=>{})}else lkCopy()}
+function lkOpen(){window.open($('lk-in').value,'_blank')}
 async function runExport(withPl){const lb=$('m-pdf');lb.textContent='Genero il PDF…';
   try{const bytes=await buildPdf();await saveFile(new Blob([bytes],{type:'application/pdf'}),pdfBase()+'.pdf');
     if(withPl){await new Promise(r=>setTimeout(r,900));await exportPlayersPdf()}

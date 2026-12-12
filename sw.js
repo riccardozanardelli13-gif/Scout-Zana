@@ -8,13 +8,13 @@
    Per forzare un aggiornamento dopo una modifica: cambia VERSION.
    ===================================================================== */
 
-const VERSION = 'v36';
+const VERSION = 'v37';
 const CACHE_APP = 'sb-app-' + VERSION;   // pagina e file dell'app
 const CACHE_LIB = 'sb-lib-v1';           // librerie esterne (cambia solo se cambi versione pdf-lib)
 const PDF_LIB = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
 const FACE_BASE = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/'; // stessa versione di face-engine.js
 const CACHE_FACE = 'sb-face-1.7.15';
-const APP_SHELL = ['./', 'index.html'];
+const APP_SHELL = ['./', 'index.html', 'report.html'];
 const NETWORK_TIMEOUT_MS = 4000;         // oltre questo tempo, in offline/rete lenta usa la copia salvata
 
 /* ---------- INSTALL: scarica e salva i file necessari ---------- */

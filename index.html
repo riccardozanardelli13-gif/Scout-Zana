@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -1405,6 +1406,8 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button type="button" class="fb" style="background:#dc2626" onclick="exportPlayersPdf()">📄 ESPORTA PDF</button><button type="button" class="fb" style="background:#475569" onclick="closeM('pl-b')">CHIUDI</button></div>
 </div></div>
 
+<div id="exp-b" class="mb" onclick="closeM('exp-b')"><div class="md sm" onclick="event.stopPropagation()" style="text-align:center"><b style="font-size:19px">Esportare anche i dati giocatore?</b><div style="font-size:13px;margin:8px 0 16px;opacity:.8;line-height:1.4">Con «Sì» ricevi, oltre alla partita, un PDF a parte con numeri e grafici di ogni giocatore, con le squadre ben separate.</div><div style="display:flex;flex-direction:column;gap:10px"><button type="button" class="fb" style="background:#16a34a" onclick="expChoice(true)">SÌ, ESPORTA ANCHE I GIOCATORI</button><button type="button" class="fb" style="background:#2563eb" onclick="expChoice(false)">NO, SOLO LA PARTITA</button><button type="button" class="fb" style="background:#475569" onclick="closeM('exp-b')">ANNULLA</button></div></div></div>
+
 <div id="pd-b" class="mb" onclick="if(event.target==this)closeM('pd-b')"><div class="md"><div id="pd-body"></div></div></div>
 
 <div id="tab-b" class="mb" onclick="closeM('tab-b')"><div class="md sm" onclick="event.stopPropagation()"><div style="text-align:center;font-size:26px;font-weight:900;font-style:italic;margin-bottom:12px">TABELLINO</div><div id="tab-body"></div><div style="text-align:center;margin-top:12px"><button class="fb" style="background:#2563eb" onclick="exportTabTxt()">📝 ESPORTA TABELLINO</button></div><div style="text-align:center;font-size:11px;margin-top:10px;opacity:.7">Il tabellino va anche nel PDF.</div></div></div>
@@ -1656,34 +1659,139 @@ function showPlayer(){const[t,id]=pdList[pdIx],p=S[t].roster.find(x=>x.id==id);i
   <div class="stwo"><div>${report(t,p).replace(/^<div[^>]*>.*?<\/div>/,'')}</div><div class="chg" style="grid-template-columns:1fr">
    <div class="chc"><h4>Punti per quarto</h4>${svgBars(qs,[{n:'Punti',c:c,v:qs.map(q=>pts(p,q))}],{h:150})}</div>
    <div class="chc"><h4>Tiri fatti e sbagliati</h4>${svgBars(['Liberi','Da 2','Da 3'],[{n:'Fatti',c:'#16a34a',v:[cnt(p,'p1'),cnt(p,'p2'),cnt(p,'p3')]},{n:'Sbagliati',c:'#dc2626',v:[cnt(p,'x1'),cnt(p,'x2'),cnt(p,'x3')]}],{h:160})}</div>
-   <div class="chc"><h4>Altre azioni</h4>${svgBars(oth.map(o=>o[0]),[{n:'Totale',c:c,v:oth.map(o=>o[1])}],{h:150})}</div></div></div>`;
+   <div class="chc"><h4>Altre azioni</h4>${svgBars(oth.map(o=>o[0]),[{n:'Totale',c:c,v:oth.map(o=>o[1])}],{h:150})}</div></div></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button type="button" class="fb" style="background:#dc2626" onclick="exportOnePlayer()">📄 ESPORTA PDF</button><button type="button" class="fb" style="background:#475569" onclick="closeM('pd-b')">CHIUDI</button></div>`;
   $('pd-b').classList.add('open');$('pd-body').parentNode.scrollTop=0}
-async function exportPlayersPdf(){if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}
-  const list=[];['casa','ospiti'].forEach(t=>named(t).forEach(p=>list.push([t,p])));if(!list.length){alert('Nessun giocatore da esportare.');return}
-  try{const{PDFDocument,StandardFonts,rgb}=PDFLib,doc=await PDFDocument.create(),F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);
-    const col=h=>{const n=parseInt(h.slice(1),16);return rgb((n>>16)/255,((n>>8)&255)/255,(n&255)/255)},cl=s=>String(s==null?'':s).replace(/[^\x20-\x7E -ÿ]/g,'-'),ink=hx=>lum(hx)>150?rgb(0,0,0):rgb(1,1,1);
-    const W=595.28,H=841.89,M=30,title=cl(S.casa.name+' '+score().join('-')+' '+S.ospiti.name);
-    const ctr=(pg,s,cx,y,sz,f,c)=>pg.drawText(s,{x:cx-f.widthOfTextAtSize(s,sz)/2,y,size:sz,font:f,color:c});
-    /* pagina 1: riepilogo squadre */
-    let pg=doc.addPage([W,H]);pg.drawText('DATI GIOCATORI',{x:M,y:H-36,size:16,font:B});pg.drawText(title,{x:M,y:H-52,size:9,font:F,color:rgb(.4,.45,.5)});
+/* ===== PDF giocatori (impaginazione professionale, squadre separate, solo PDF senza link) ===== */
+const allPlayers=()=>{const l=[];['casa','ospiti'].forEach(t=>named(t).forEach(p=>l.push([t,p])));return l};
+const pdfBase=()=>{const cl=s=>(s||'').trim().replace(/[^\w\-]+/g,'_');return [cl(S.casa.name)+'_vs_'+cl(S.ospiti.name),cl($('meta-camp').value),cl($('meta-data').value.replace(/\//g,'-'))].filter(Boolean).join('_')};
+async function buildPlayersPdf(list,single){
+  const{PDFDocument,StandardFonts,rgb}=PDFLib;
+  /* nessun link/URL nei metadati: pdf-lib di default scrive il proprio indirizzo web come "Producer" */
+  const doc=await PDFDocument.create({updateMetadata:false});
+  const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold),BI=await doc.embedFont(StandardFonts.HelveticaBoldOblique);
+  const W=595.28,H=841.89,M=28,CW=W-2*M,INK=rgb(.06,.09,.16),MUT=rgb(.39,.45,.55),LN=rgb(.89,.91,.94),SOFT=rgb(.97,.98,.99);
+  const Sx=s=>String(s==null?'':s).replace(/[^\x20-\x7E\u00A0-\u00FF]/g,'-');
+  const wd=(s,z,f)=>(f||B).widthOfTextAtSize(Sx(s),z);
+  const col=h=>{const n=parseInt(String(h).slice(1),16);return rgb((n>>16)/255,((n>>8)&255)/255,(n&255)/255)};
+  const ink=h=>lum(h)>150?rgb(.06,.09,.16):rgb(1,1,1);
+  const fit=(s,z,f,mw)=>{while(z>5&&wd(s,z,f)>mw)z-=.25;return z};
+  const cut=(s,z,f,mw)=>{s=Sx(s);if(wd(s,z,f)<=mw)return s;while(s.length>1&&wd(s+'...',z,f)>mw)s=s.slice(0,-1);return s+'...'};
+  let pg;const pageTeam=[];
+  /* primitive in coordinate "dall'alto" (y cresce verso il basso) */
+  const T=(s,x,y,z,f,c)=>pg.drawText(Sx(s),{x,y:H-y,size:z,font:f||B,color:c||INK});
+  const TC=(s,cx,y,z,f,c)=>T(s,cx-wd(s,z,f||B)/2,y,z,f,c);
+  const TR=(s,rx,y,z,f,c)=>T(s,rx-wd(s,z,f||B),y,z,f,c);
+  const R=(x,y,w,h,fill,line,lw)=>pg.drawRectangle({x,y:H-y-h,width:w,height:h,color:fill,borderColor:line,borderWidth:line?(lw||.6):0});
+  const RR=(x,y,w,h,r,fill,line,lw)=>{r=Math.min(r,w/2,h/2);const d=`M ${r},0 L ${w-r},0 Q ${w},0 ${w},${r} L ${w},${h-r} Q ${w},${h} ${w-r},${h} L ${r},${h} Q 0,${h} 0,${h-r} L 0,${r} Q 0,0 ${r},0 Z`;
+    pg.drawSvgPath(d,{x,y:H-y,color:fill,borderColor:line,borderWidth:line?(lw||.6):0})};
+  const LNE=(x1,y1,x2,y2,c,t)=>pg.drawLine({start:{x:x1,y:H-y1},end:{x:x2,y:H-y2},thickness:t||.5,color:c||LN});
+  const nm=t=>S[t].name||t.toUpperCase();
+  const mt=id=>($(id).value||'').trim();
+  const matchLine=()=>nm('casa')+' '+score().join(' - ')+' '+nm('ospiti');
+  const metaLine=()=>[mt('meta-camp'),mt('meta-data'),mt('meta-gara')?'Gara n. '+mt('meta-gara'):''].filter(Boolean).join('  |  ');
+  const newPage=t=>{pg=doc.addPage([W,H]);pageTeam.push(t||null);if(t)R(0,0,7,H,col(th(t).tab));return pg};
+  /* intestazione squadra a banda piena */
+  const band=(t,h,kick,big,right,rightLab)=>{const hx=th(t).tab,c=ink(hx);R(0,0,W,h,col(hx));
+    T(kick,M+4,24,8,B,c);const z=fit(big,24,BI,CW-130);T(big,M+4,24+z+6,z,BI,c);T(t=='casa'?'CASA':'OSPITI',M+4,h-14,9.5,B,c);
+    if(right!=null){TR(String(right),W-M,h-30,34,BI,c);TR(rightLab,W-M,h-14,8,B,c)}};
+
+  /* ---------- grafici vettoriali ---------- */
+  const chartTitle=(x,y,w,s,c)=>{R(x,y,3,10,c);T(s.toUpperCase(),x+8,y+8.5,8,B,INK);LNE(x,y+16,x+w,y+16,LN,.6)};
+  const bars=(x,y,w,h,cats,series,o)=>{o=o||{};const L=18,Rr=4,Tp=series.length>1?16:6,Bt=16,pw=w-L-Rr,ph=h-Tp-Bt;
+    const mx=Math.max(1,...series.flatMap(s=>s.v)),ym=mx<=5?5:Math.ceil(mx/5)*5,gw=pw/cats.length,bw=Math.min(30,(gw-8)/series.length);
+    for(let i=0;i<=4;i++){const yy=y+Tp+ph*(1-i/4);LNE(x+L,yy,x+w-Rr,yy,i?LN:rgb(.7,.74,.8),i?.4:.7);TR(String(Math.round(ym*i/4)),x+L-3,yy+2.5,6.5,F,MUT)}
+    cats.forEach((c,i)=>{const cx=x+L+gw*i+gw/2;TC(c,cx,y+h-4,o.cz||7,B,rgb(.2,.25,.33));
+      series.forEach((se,k)=>{const v=se.v[i],hh=ph*v/ym,bx=cx-bw*series.length/2+bw*k;
+        if(hh>0)RR(bx+1,y+Tp+ph-hh,bw-2,hh,2,col(se.c));TC(String(v),bx+bw/2,y+Tp+ph-hh-3,7.5,B,INK)})});
+    if(series.length>1){let lx=x+L;series.forEach(se=>{RR(lx,y+2,8,8,2,col(se.c));T(se.n,lx+11,y+9,7.5,B,rgb(.2,.25,.33));lx+=wd(se.n,7.5,B)+26})}};
+  const hbars=(x,y,w,rows,c,o)=>{o=o||{};const rh=o.rh||13,lw=o.lw||92,mx=Math.max(1,...rows.map(r=>r.v)),bw=w-lw-26;
+    rows.forEach((r,i)=>{const yy=y+i*rh;if(i%2)R(x,yy,w,rh,SOFT);T(cut(r.l,7.5,F,lw-6),x+3,yy+rh-3.5,7.5,F,INK);
+      const bl=Math.max(r.v?2:0,bw*r.v/mx);if(bl)RR(x+lw,yy+2.5,bl,rh-5,2,col(c));TR(String(r.v),x+w-3,yy+rh-3.5,8,B,INK)})};
+  const tile=(x,y,w,h,val,lab,hi,hx)=>{if(hi){RR(x,y,w,h,7,col(hx));TC(String(val),x+w/2,y+h*.58,h>44?19:16,B,ink(hx));TC(lab,x+w/2,y+h-7,6.5,B,ink(hx))}
+    else{RR(x,y,w,h,7,rgb(1,1,1),LN,.8);TC(String(val),x+w/2,y+h*.58,h>44?19:16,B,INK);TC(lab,x+w/2,y+h-7,6.5,B,MUT)}};
+  const shootTile=(x,y,w,h,lab,m,a,c)=>{const pc=a?Math.round(100*m/a):0;RR(x,y,w,h,7,rgb(1,1,1),LN,.8);T(lab,x+10,y+14,7,B,MUT);
+    T(m+'/'+a,x+10,y+37,19,B,INK);TR(a?pc+'%':'-',x+w-10,y+37,15,B,col(c));
+    RR(x+10,y+h-13,w-20,5,2.5,rgb(.9,.92,.95));if(pc>0)RR(x+10,y+h-13,Math.max(5,(w-20)*pc/100),5,2.5,col(c))};
+
+  /* ---------- pagina giocatore ---------- */
+  const playerPage=(t,p)=>{newPage(t);const x0=th(t),c=chCol(t),hx=x0.tab,ic=ink(hx);
+    R(0,0,W,84,col(hx));
+    RR(M+2,15,54,54,10,rgb(1,1,1));TC(String(p.number),M+29,48,String(p.number).length>2?19:25,B,INK);
+    const nmT=capN(p.name)+(p.captain?'  (C)':'');const z=fit(nmT,25,BI,W-M-130-(M+70));T(nmT,M+70,41,z,BI,ic);T(nm(t).toUpperCase(),M+70,60,10,B,ic);
+    TR(String(pts(p)),W-M,50,36,BI,ic);TR('PUNTI',W-M,66,8,B,ic);
+    R(0,84,W,22,SOFT);LNE(0,106,W,106,LN,.8);T(matchLine(),M+2,99,8.5,B,INK);TR(metaLine(),W-M,99,8,F,MUT);
+    const g=8,tw=(CW-5*g)/6,qs=QS.filter((q,i)=>i<4||p.ev.some(e=>e.q==q));
+    let y=122;
+    [[pts(p),'PUNTI',1],[cnt(p,'f'),'FALLI'],[cnt(p,'rd')+cnt(p,'ra'),'RIMBALZI'],[cnt(p,'as'),'ASSIST'],[cnt(p,'pr'),'PALLE REC.'],[cnt(p,'pp'),'PALLE PERSE']].forEach((k,i)=>tile(M+i*(tw+g),y,tw,48,k[0],k[1],k[2],hx));
+    y+=48+10;const sw=(CW-2*10)/3;
+    [[1,'TIRI LIBERI'],[2,'TIRI DA 2'],[3,'TIRI DA 3']].forEach((k,i)=>{const m=cnt(p,'p'+k[0]),a=m+cnt(p,'x'+k[0]);shootTile(M+i*(sw+10),y,sw,56,k[1],m,a,c)});
+    y+=56+16;
+    /* tabella per quarto (sinistra) */
+    const rows=playerRows(p),LW=92,qw=(290-LW)/6,tx=M,rh=16.2;chartTitle(tx,y,290,'Statistiche per quarto',col(c));y+=22;
+    R(tx,y,290,17,rgb(.93,.95,.97));[...QS,'TOT'].forEach((q,i)=>TC(q,tx+LW+i*qw+qw/2,y+12,8,B,col(QC[q]||'#0f172a')));y+=17;
+    rows.forEach(r=>{const fl=r[0]=='Falli',tt=r[0]=='PUNTI',pc=r[0][0]=='%';
+      if(fl)R(tx,y,290,rh,rgb(.996,.91,.91));else if(tt)R(tx,y,290,rh,col(hx));else if(pc)R(tx,y,290,rh,SOFT);
+      const tc2=tt?ic:fl?rgb(.5,.11,.11):INK;T(r[0],tx+5,y+11.2,8,tt||fl?B:F,tc2);
+      r[1].forEach((v,i)=>TC(String(v),tx+LW+i*qw+qw/2,y+11.2,8.2,i==5||tt?B:F,tc2));LNE(tx,y+rh,tx+290,y+rh,LN,.4);y+=rh});
+    LNE(tx,y,tx+290,y,rgb(.7,.74,.8),.8);
+    /* grafici (destra) */
+    const cx=M+302,cw=CW-302;let cy=y-rows.length*rh-17-22;
+    const ch=(rows.length*rh+17)/2-4;
+    chartTitle(cx,cy,cw,'Punti per quarto',col(c));bars(cx,cy+20,cw,ch-16,qs,[{n:'Punti',c,v:qs.map(q=>pts(p,q))}]);
+    const cy2=cy+ch+8;chartTitle(cx,cy2,cw,'Tiri fatti e sbagliati',col(c));
+    bars(cx,cy2+20,cw,ch-16,['Liberi','Da 2','Da 3'],[{n:'Fatti',c:'#16a34a',v:[cnt(p,'p1'),cnt(p,'p2'),cnt(p,'p3')]},{n:'Sbagliati',c:'#dc2626',v:[cnt(p,'x1'),cnt(p,'x2'),cnt(p,'x3')]}]);
+    y+=18;const oth=[['RD',cnt(p,'rd')],['RA',cnt(p,'ra')],['REC',cnt(p,'pr')],['PERSE',cnt(p,'pp')],['AST',cnt(p,'as')],['FALLI',cnt(p,'f')]];
+    chartTitle(M,y,CW,'Altre azioni',col(c));bars(M,y+20,CW,175,oth.map(o=>o[0]),[{n:'Totale',c,v:oth.map(o=>o[1])}],{cz:8})};
+
+  /* ---------- pagina riepilogo squadra ---------- */
+  const teamPage=t=>{const ps=named(t),x0=th(t),hx=x0.tab,c=chCol(t),ic=ink(hx);newPage(t);
+    band(t,84,'RIEPILOGO SQUADRA',nm(t).toUpperCase(),tp(t),'PUNTI');
+    R(0,84,W,22,SOFT);LNE(0,106,W,106,LN,.8);T(matchLine(),M+2,99,8.5,B,INK);TR(metaLine(),W-M,99,8,F,MUT);
     const cols=[['PT',p=>pts(p)],['F',p=>cnt(p,'f')],['T1',p=>cnt(p,'p1')+'/'+(cnt(p,'p1')+cnt(p,'x1'))],['T2',p=>cnt(p,'p2')+'/'+(cnt(p,'p2')+cnt(p,'x2'))],['T3',p=>cnt(p,'p3')+'/'+(cnt(p,'p3')+cnt(p,'x3'))],['RD',p=>cnt(p,'rd')],['RA',p=>cnt(p,'ra')],['REC',p=>cnt(p,'pr')],['PER',p=>cnt(p,'pp')],['AS',p=>cnt(p,'as')]];
-    const nw=26,gw=150,cw=(W-2*M-nw-gw)/cols.length,rh=14;let y=H-78;
-    ['casa','ospiti'].forEach(t=>{const ps=named(t);if(!ps.length)return;const hx=th(t).tab;
-      pg.drawRectangle({x:M,y:y-16,width:W-2*M,height:20,color:col(hx)});pg.drawText(cl(S[t].name),{x:M+6,y:y-10,size:11,font:B,color:ink(hx)});pg.drawText(cl('PUNTI '+tp(t)),{x:W-M-60,y:y-10,size:11,font:B,color:ink(hx)});y-=16+rh;
-      pg.drawRectangle({x:M,y:y-4,width:W-2*M,height:rh,color:rgb(.93,.95,.97)});pg.drawText('N',{x:M+6,y,size:8,font:B});pg.drawText('GIOCATORE',{x:M+nw,y,size:8,font:B});cols.forEach((c,i)=>ctr(pg,c[0],M+nw+gw+i*cw+cw/2,y,8,B));
-      ps.forEach((p,ri)=>{y-=rh;if(ri%2)pg.drawRectangle({x:M,y:y-4,width:W-2*M,height:rh,color:rgb(.975,.98,.985)});pg.drawText(cl(p.number),{x:M+6,y,size:8.5,font:B});pg.drawText(cl(capN(p.name)+(p.captain?' (C)':'')),{x:M+nw,y,size:8.5,font:F});cols.forEach((c,i)=>ctr(pg,cl(c[1](p)),M+nw+gw+i*cw+cw/2,y,8.5,i==0?B:F))});
-      y-=rh;pg.drawLine({start:{x:M,y:y+rh-4},end:{x:W-M,y:y+rh-4},thickness:.8,color:rgb(0,0,0)});pg.drawText('TOTALE',{x:M+nw,y,size:8.5,font:B});
-      cols.forEach((c,i)=>{const v=i==0?tp(t):i==1?tfl(t):i<5?shot(t,String(i-1)):tc(t,['rd','ra','pr','pp','as'][i-5]);ctr(pg,cl(v),M+nw+gw+i*cw+cw/2,y,8.5,B)});y-=26});
-    /* pagine dettaglio: 6 giocatori a pagina, 2 colonne */
-    const bw=(W-2*M-14)/2,bh=(H-86)/3,LW=76,qw=(bw-LW)/6,rw=11.6;
-    list.forEach((it,n)=>{const[t,p]=it,k=n%6;if(!k){pg=doc.addPage([W,H]);pg.drawText('DATI GIOCATORI',{x:M,y:H-30,size:10,font:B});pg.drawText(title,{x:M+84,y:H-30,size:8,font:F,color:rgb(.4,.45,.5)});pg.drawText('Pag. '+(Math.floor(n/6)+2)+' di '+(Math.ceil(list.length/6)+1),{x:W-M-50,y:H-30,size:8,font:F})}
-      const cx=M+(k%2)*(bw+14),y0=H-48-Math.floor(k/2)*bh,hx=th(t).tab,tc2=ink(hx);let y=y0;
-      pg.drawRectangle({x:cx,y:y-17,width:bw,height:17,color:col(hx)});pg.drawText(cl('N '+p.number+'  '+capN(p.name)+(p.captain?' (C)':'')),{x:cx+5,y:y-12,size:9.5,font:B,color:tc2});const pt='PT '+pts(p);pg.drawText(pt,{x:cx+bw-5-B.widthOfTextAtSize(pt,9.5),y:y-12,size:9.5,font:B,color:tc2});
-      y-=17+rw;pg.drawRectangle({x:cx,y:y-3.5,width:bw,height:rw,color:rgb(.93,.95,.97)});[...QS,'TOT'].forEach((q,i)=>ctr(pg,q,cx+LW+i*qw+qw/2,y,7,B,col(QC[q]||'#000000')));
-      playerRows(p).forEach(r=>{y-=rw;const fl=r[0]=='Falli',tt=r[0]=='PUNTI';if(fl)pg.drawRectangle({x:cx,y:y-3.5,width:bw,height:rw,color:rgb(.99,.9,.9)});else if(tt)pg.drawRectangle({x:cx,y:y-3.5,width:bw,height:rw,color:rgb(.92,.92,.92)});
-        pg.drawText(cl(r[0]),{x:cx+4,y,size:7,font:tt?B:F});r[1].forEach((v,i)=>{const s=cl(v),f=i==5||tt?B:F;ctr(pg,s,cx+LW+i*qw+qw/2,y,7,f)});pg.drawLine({start:{x:cx,y:y-3.5},end:{x:cx+bw,y:y-3.5},thickness:.3,color:rgb(.82,.85,.9)})})});
-    await saveFile(new Blob([await doc.save({useObjectStreams:true})],{type:'application/pdf'}),fName('Giocatori','pdf'))
+    const nw=30,gw=170,cw=(CW-nw-gw)/cols.length,rh=16;let y=124;
+    RR(M,y,CW,20,5,col(hx));T('N',M+9,y+13.5,8,B,ic);T('GIOCATORE',M+nw,y+13.5,8,B,ic);cols.forEach((k,i)=>TC(k[0],M+nw+gw+i*cw+cw/2,y+13.5,8,B,ic));y+=22;
+    ps.forEach((p,i)=>{if(i%2)R(M,y,CW,rh,SOFT);T(String(p.number),M+9,y+11.5,8.5,B,INK);T(cut(capN(p.name)+(p.captain?' (C)':''),8.5,F,gw-8),M+nw,y+11.5,8.5,F,INK);
+      cols.forEach((k,j)=>TC(String(k[1](p)),M+nw+gw+j*cw+cw/2,y+11.5,8.5,j==0?B:F,INK));LNE(M,y+rh,W-M,y+rh,LN,.4);y+=rh});
+    LNE(M,y+1,W-M,y+1,INK,1);y+=2;R(M,y,CW,rh+2,rgb(.93,.95,.97));T('TOTALE SQUADRA',M+9,y+12.5,8.5,B,INK);
+    cols.forEach((k,j)=>{const v=j==0?tp(t):j==1?tfl(t):j<5?shot(t,String(j-1)):tc(t,['rd','ra','pr','pp','as'][j-5]);TC(String(v),M+nw+gw+j*cw+cw/2,y+12.5,8.5,B,INK)});y+=rh+2+26;
+    const lw=300,rw=CW-lw-14,Q=QS.filter((q,i)=>i<4||tp(t,'OT')>0);
+    chartTitle(M,y,lw,'Punti per giocatore',col(c));const sorted=ps.map(p=>({l:'N'+p.number+'  '+capN(p.name),v:pts(p)})).sort((a,b)=>b.v-a.v);
+    hbars(M,y+22,lw,sorted,c,{rh:Math.min(14,Math.max(10,(H-80-(y+22))/Math.max(1,sorted.length)))});
+    chartTitle(M+lw+14,y,rw,'Punti per quarto',col(c));bars(M+lw+14,y+22,rw,112,Q,[{n:'Punti',c,v:Q.map(q=>tp(t,q))}]);
+    chartTitle(M+lw+14,y+146,rw,'Falli per quarto',col(c));bars(M+lw+14,y+168,rw,112,Q,[{n:'Falli',c:'#dc2626',v:Q.map(q=>tfl(t,q))}])};
+
+  /* ---------- copertina ---------- */
+  const cover=()=>{newPage(null);R(0,0,W,210,rgb(.06,.09,.16));
+    T('REFERTO INDIVIDUALE',M+4,52,9,B,rgb(.58,.64,.74));T('DATI GIOCATORI',M+4,92,38,BI,rgb(1,1,1));
+    T(metaLine()||'Partita',M+4,120,11,F,rgb(.8,.84,.9));if(mt('meta-r'))T('Arbitro: '+mt('meta-r'),M+4,138,9.5,F,rgb(.58,.64,.74));
+    const bw=(CW-120)/2,by=170;
+    ['casa','ospiti'].forEach((t,i)=>{const x=i?M+bw+120:M,hx=th(t).tab;R(x,by,bw,76,col(hx));const z=fit(nm(t).toUpperCase(),17,BI,bw-20);TC(nm(t).toUpperCase(),x+bw/2,by+32,z,BI,ink(hx));TC(i?'OSPITI':'CASA',x+bw/2,by+54,8,B,ink(hx))});
+    R(M+bw,by,120,76,rgb(0,0,0));TC(score().join(' - '),M+bw+60,by+48,27,BI,rgb(1,1,1));
+    let y=300;T('INDICE',M,y,9,B,MUT);LNE(M,y+6,W-M,y+6,LN,.8);y+=24;
+    let page=2;['casa','ospiti'].forEach(t=>{const ps=named(t).length,hx=th(t).tab;if(!ps)return;R(M,y,6,54,col(hx));
+      T(nm(t).toUpperCase(),M+18,y+20,16,BI,INK);T(ps+(ps==1?' giocatore':' giocatori')+'  |  Punti: '+tp(t),M+18,y+40,9.5,F,MUT);
+      TR('pag. '+page+(ps?' - '+(page+ps):''),W-M,y+30,11,B,INK);page+=ps+1;y+=76});
+    T('Ogni squadra ha il proprio riepilogo e una pagina dedicata a ogni giocatore, con numeri e grafici.',M,H-58,8.5,F,MUT)};
+
+  /* ---------- costruzione ---------- */
+  if(single){playerPage(list[0][0],list[0][1])}
+  else{cover();['casa','ospiti'].forEach(t=>{const ps=list.filter(it=>it[0]==t);if(!ps.length)return;teamPage(t);ps.forEach(it=>playerPage(t,it[1]))})}
+  /* piè di pagina con numerazione */
+  const pages=doc.getPages(),N=pages.length;
+  pages.forEach((p,i)=>{pg=p;const isCover=!single&&i==0;LNE(M,H-34,W-M,H-34,LN,.6);
+    if(!isCover)T(matchLine(),M,H-20,7.5,F,MUT);TR('Pagina '+(i+1)+' di '+N,W-M,H-20,7.5,B,MUT)});
+  const ttl='Dati giocatori - '+matchLine();doc.setTitle(Sx(ttl));doc.setAuthor('Scout Basket');doc.setSubject('Statistiche giocatori');doc.setCreator('Scout Basket');doc.setProducer('Scout Basket');doc.setCreationDate(new Date());doc.setModificationDate(new Date());
+  return await doc.save({useObjectStreams:true})}
+/* esporta: senza argomento = tutti i giocatori (2 squadre); con lista = solo quelli indicati */
+async function exportPlayersPdf(list){if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}
+  const all=allPlayers();if(!all.length){alert('Nessun giocatore da esportare.');return}
+  const single=Array.isArray(list)&&list.length==1;list=Array.isArray(list)?list:all;
+  try{const bytes=await buildPlayersPdf(list,single),cl=s=>String(s||'').trim().replace(/[^\w\-]+/g,'_');
+    const name=single?pdfBase()+'_'+cl(list[0][1].number)+'_'+cl(capN(list[0][1].name))+'.pdf':pdfBase()+'_Giocatori.pdf';
+    await saveFile(new Blob([bytes],{type:'application/pdf'}),name)
   }catch(e){console.error(e);alert('Non sono riuscito a creare il PDF.')}}
+function exportOnePlayer(){const k=pdList[pdIx];if(!k)return;const p=S[k[0]].roster.find(x=>x.id==k[1]);if(p)exportPlayersPdf([[k[0],p]])}
 function toggleMenu(e){e.stopPropagation();$('mm').classList.toggle('open');refreshMenu()}
 function closeMenu(){$('mm').classList.remove('open');pfHide();['m-imp','m-rs','m-set'].forEach(i=>$(i).style.display='none')}
 function togSub(id){const e=$(id);e.style.display=e.style.display=='flex'?'none':'flex'}
@@ -1795,13 +1903,13 @@ async function buildPdf(){const{PDFDocument,StandardFonts,rgb}=PDFLib;const doc=
   const per=Math.floor((H-84-28-50)/20);
   for(let pi=0;pi==0||pi*per<lines.length;pi++){pg=doc.addPage([W,H]);if(pi==0)T('TABELLINO',W/2-wd('TABELLINO',24)/2,60,24);const ch=lines.slice(pi*per,(pi+1)*per),y0=pi==0?84:40;R(M,y0,CW,ch.length*20+28);ch.forEach((l,i)=>T(l.t,M+14,y0+28+i*20,12,l.b?MB:M2))}
   return await doc.save()}
-async function exportPDF(){closeMenu();if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}
-  const lb=$('m-pdf');lb.textContent='Genero il PDF…';
-  try{const bytes=await buildPdf(),blob=new Blob([bytes],{type:'application/pdf'});
-    const cl=s=>(s||'').trim().replace(/[^\w\-]+/g,'_');const name=[cl(S.casa.name)+'_vs_'+cl(S.ospiti.name),cl($('meta-camp').value),cl($('meta-data').value.replace(/\//g,'-'))].filter(Boolean).join('_')+'.pdf';
-    let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
-    if(dl){try{await dl.save({filename:name,data:blob})}catch(e){}}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function exportPDF(){closeMenu();if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}
+  if(!allPlayers().length){runExport(false);return}
+  $('exp-b').classList.add('open')}
+function expChoice(yes){closeM('exp-b');runExport(yes)}
+async function runExport(withPl){const lb=$('m-pdf');lb.textContent='Genero il PDF…';
+  try{const bytes=await buildPdf();await saveFile(new Blob([bytes],{type:'application/pdf'}),pdfBase()+'.pdf');
+    if(withPl){await new Promise(r=>setTimeout(r,900));await exportPlayersPdf()}
   }catch(e){console.error(e);alert('Non sono riuscito a creare il PDF.')}finally{lb.textContent='Esporta PDF'}}
 const vt=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(f):f();
 function setQ(q){const ch=q!==cur;vt(()=>_setQ(q));if(ch&&window.qBanner)qBanner(q)}

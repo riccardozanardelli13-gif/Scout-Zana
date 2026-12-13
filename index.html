@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -1406,9 +1405,7 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button type="button" class="fb" style="background:#dc2626" onclick="exportPlayersPdf()">📄 ESPORTA PDF</button><button type="button" class="fb" style="background:#475569" onclick="closeM('pl-b')">CHIUDI</button></div>
 </div></div>
 
-<div id="exp-b" class="mb" onclick="closeM('exp-b')"><div class="md sm" onclick="event.stopPropagation()" style="text-align:center"><b style="font-size:19px">Esporta partita</b><div id="exp-q" style="font-size:13px;margin:8px 0 14px;opacity:.8;line-height:1.4">Vuoi esportare anche i dati giocatore? Con «Sì» ricevi un PDF a parte con numeri e grafici di ogni giocatore, con le squadre separate.</div><div style="display:flex;flex-direction:column;gap:10px"><button type="button" id="exp-yes" class="fb" style="background:#16a34a" onclick="expChoice(true)">SÌ, ESPORTA ANCHE I GIOCATORI</button><button type="button" class="fb" style="background:#2563eb" onclick="expChoice(false)">NO, SOLO LA PARTITA</button><div style="font-size:11px;font-weight:800;opacity:.6;margin:2px 0">OPPURE, SENZA PDF</div><button type="button" class="fb" style="background:#7c3aed" onclick="expLink()">🔗 REPORT ONLINE (LINK)</button><button type="button" class="fb" style="background:#475569" onclick="closeM('exp-b')">ANNULLA</button></div></div></div>
 
-<div id="lk-b" class="mb" onclick="closeM('lk-b')"><div class="md sm" onclick="event.stopPropagation()" style="text-align:center"><b style="font-size:19px">Report pronto 🔗</b><div style="font-size:13px;margin:8px 0 10px;opacity:.8;line-height:1.4">Chi apre il link vede tutta la partita (squadre, giocatori, tabelle e grafici) e può salvarla in PDF da lì. Non serve il codice di accesso.</div><input id="lk-in" readonly onclick="this.select()" style="width:100%;padding:10px;border:2px solid var(--bd);border-radius:12px;background:transparent;font-size:12px;color:inherit"><div id="lk-n" style="font-size:11px;opacity:.6;margin:6px 0 12px"></div><div style="display:flex;flex-direction:column;gap:10px"><button type="button" class="fb" style="background:#16a34a" onclick="lkShare()">📤 CONDIVIDI LINK</button><button type="button" class="fb" style="background:#2563eb" onclick="lkOpen()">👁 APRI REPORT</button><button type="button" class="fb" style="background:#7c3aed" onclick="lkCopy()">📋 COPIA LINK</button><button type="button" class="fb" style="background:#475569" onclick="closeM('lk-b')">CHIUDI</button></div></div></div>
 
 <div id="pd-b" class="mb" onclick="if(event.target==this)closeM('pd-b')"><div class="md"><div id="pd-body"></div></div></div>
 
@@ -1427,8 +1424,15 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   <button id="m-t" class="mi" onclick="setMode('torneo')"><span class="ic">🥇</span><span class="tx"><strong>Torneo</strong><small>Tabellino da 15 giocatori</small></span><b>15</b></button>
   <div id="m-st" class="mst"><span>📋 Righe del tabellino</span><div class="stp"><button onclick="chRows(-1)" aria-label="Meno righe">−</button><span id="m-n">12</span><button onclick="chRows(1)" aria-label="Più righe">+</button></div></div>
   <div class="msp"></div>
-  <div class="mh">📊 Partita</div>
+  <div class="mh">📤 Esporta</div>
   <button class="mi" onclick="exportPDF()"><span class="ic">📄</span><span class="tx"><strong id="m-pdf">Esporta PDF</strong><small>Scarica il referto della partita</small></span></button>
+  <button class="mi" onclick="closeMenu();exportLogPdf()"><span class="ic">📜</span><span class="tx"><strong>Esporta log</strong><small>Elenco delle azioni in PDF</small></span></button>
+  <button class="mi" onclick="closeMenu();exportTabTxt()"><span class="ic">📝</span><span class="tx"><strong>Esporta Tabellino (txt)</strong><small>Tabellino in file di testo</small></span></button>
+  <button class="mi" onclick="exportJSON()"><span class="ic">💾</span><span class="tx"><strong>Esporta backup</strong><small>Scarica una copia dei dati (.json)</small></span></button>
+  <button class="mi" onclick="closeMenu();exportPlayersPdf()"><span class="ic">🧑‍🤝‍🧑</span><span class="tx"><strong>Esporta dati giocatori</strong><small>PDF con numeri e grafici dei giocatori</small></span></button>
+  <div class="msp"></div>
+  <div class="mh">📊 Partita</div>
+  <button class="mi" onclick="closeMenu();openPlayers()"><span class="ic">👤</span><span class="tx"><strong>Dati giocatori</strong><small>Statistiche e grafici di ogni giocatore</small></span></button>
   <button class="mi" onclick="openLog()"><span class="ic">📜</span><span class="tx"><strong>Log azioni</strong><small>Elenco di tutto quello che hai registrato</small></span></button>
   <button class="mi" onclick="togSub('m-imp')"><span class="ic">👥</span><span class="tx"><strong>Importa roster</strong><small>Carica i giocatori di una squadra</small></span><span class="chev">›</span></button>
   <div id="m-imp" class="msub"><button onclick="openRoster('casa')">🏠 Casa</button><button onclick="openRoster('ospiti')">✈️ Ospiti</button></div>
@@ -1436,7 +1440,6 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   <div class="mh">⚙️ App e dati</div>
   <button class="mi" onclick="togSub('m-set')"><span class="ic">⚙️</span><span class="tx"><strong>Impostazioni</strong><small>Tasto «Salta intro» e altro</small></span><span class="chev">›</span></button>
   <div id="m-set" class="msub"><div class="sw-row" onclick="toggleNoIntro()"><span>🎬 Intro iniziale</span><div id="m-noi" class="sw on" role="switch" aria-checked="true"><i></i></div></div><div class="sw-row" onclick="toggleIntro()"><span>⏭️ Pulsante «Salta intro»</span><div id="m-intro" class="sw on" role="switch" aria-checked="true"><i></i></div></div></div>
-  <button class="mi" onclick="exportJSON()"><span class="ic">💾</span><span class="tx"><strong>Salva backup</strong><small>Scarica una copia dei dati (.json)</small></span></button>
   <button class="mi" onclick="document.getElementById('imp-f').click()"><span class="ic">📥</span><span class="tx"><strong>Ripristina backup</strong><small>Ricarica i dati da un file salvato</small></span></button>
   <input type="file" id="imp-f" accept="application/json,.json" hidden onchange="importJSON(this.files[0])">
   <button class="mi" onclick="sbLock()"><span class="ic">🔒</span><span class="tx"><strong>Blocca / Esci</strong><small>Chiudi e proteggi l’app</small></span></button>
@@ -1905,24 +1908,9 @@ async function buildPdf(){const{PDFDocument,StandardFonts,rgb}=PDFLib;const doc=
   const per=Math.floor((H-84-28-50)/20);
   for(let pi=0;pi==0||pi*per<lines.length;pi++){pg=doc.addPage([W,H]);if(pi==0)T('TABELLINO',W/2-wd('TABELLINO',24)/2,60,24);const ch=lines.slice(pi*per,(pi+1)*per),y0=pi==0?84:40;R(M,y0,CW,ch.length*20+28);ch.forEach((l,i)=>T(l.t,M+14,y0+28+i*20,12,l.b?MB:M2))}
   return await doc.save()}
-function exportPDF(){closeMenu();const has=allPlayers().length>0;$('exp-yes').style.display=has?'':'none';$('exp-q').textContent=has?'Vuoi esportare anche i dati giocatore? Con «Sì» ricevi un PDF a parte con numeri e grafici di ogni giocatore, con le squadre separate.':'Scegli come esportare la partita.';$('exp-b').classList.add('open')}
-function expChoice(yes){closeM('exp-b');if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}runExport(yes)}
-/* ===== report online: i dati viaggiano dentro il link (nessun server) ===== */
-function reportData(){const mt=i=>$(i).value.trim(),o={v:1,m:{r:mt('meta-r'),c:mt('meta-camp'),d:mt('meta-data'),g:mt('meta-gara')},t:{},L:[]};
-  ['casa','ospiti'].forEach(t=>{const x=th(t);o.t[t]={n:S[t].name||t.toUpperCase(),b:x.tab,x:x.txt,c:chCol(t),co:(S[t].coach||'').trim(),as:(S[t].assistant||'').trim(),p:named(t).map(p=>[p.number,p.name,p.captain?1:0,p.starter?1:0,p.ev.map(e=>e.k+Math.max(0,QS.indexOf(e.q)))])}});
-  LOG.forEach(l=>{if(l.gain&&!l.c)o.L.push([l.t=='casa'?0:1,l.gain])});return o}
-async function packData(o){let b=new TextEncoder().encode(JSON.stringify(o)),z='j';
-  if(window.CompressionStream){try{b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z='z'}catch(e){}}
-  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
-  return z+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function reportUrl(){const base=location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/,'');return base+'report.html#r='+encodeURIComponent(await packData(reportData()))}
-async function expLink(){closeM('exp-b');try{const u=await reportUrl();$('lk-in').value=u;$('lk-n').textContent=location.protocol.startsWith('http')?'':'⚠️ Apri l\'app da internet (https) perché il link funzioni anche per gli altri.';$('lk-b').classList.add('open')}catch(e){console.error(e);alert('Non sono riuscito a creare il link.')}}
-function lkCopy(){const u=$('lk-in').value;(window.sbCopy?sbCopy(u):Promise.resolve(false)).then(ok=>{if(ok)toast('Link copiato');else{$('lk-in').select();alert('Non riesco a copiare: tieni premuto sul link e copialo')}})}
-function lkShare(){const u=$('lk-in').value;if(navigator.share){navigator.share({title:S.casa.name+' - '+S.ospiti.name,url:u}).catch(()=>{})}else lkCopy()}
-function lkOpen(){window.open($('lk-in').value,'_blank')}
-async function runExport(withPl){const lb=$('m-pdf');lb.textContent='Genero il PDF…';
+function exportPDF(){closeMenu();if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}runExport()}
+async function runExport(){const lb=$('m-pdf');lb.textContent='Genero il PDF…';
   try{const bytes=await buildPdf();await saveFile(new Blob([bytes],{type:'application/pdf'}),pdfBase()+'.pdf');
-    if(withPl){await new Promise(r=>setTimeout(r,900));await exportPlayersPdf()}
   }catch(e){console.error(e);alert('Non sono riuscito a creare il PDF.')}finally{lb.textContent='Esporta PDF'}}
 const vt=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(f):f();
 function setQ(q){const ch=q!==cur;vt(()=>_setQ(q));if(ch&&window.qBanner)qBanner(q)}

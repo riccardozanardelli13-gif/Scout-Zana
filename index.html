@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -334,12 +335,13 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #2563eb;outli
 
 /* allenatori / panchina: falli tecnici - casa a sinistra, ospiti a destra */
 #ag~.sp #gco{grid-column:2;grid-row:4;justify-self:stretch;margin-top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
-.gcc{pointer-events:auto;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:16px;min-width:0;width:132px;background-color:var(--ta);background-image:linear-gradient(160deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);color:var(--tx);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),inset 1px 0 0 rgba(255,255,255,.3),0 8px 24px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.55)}
-.gct{font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 2px 3px}
-.gcb{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1.5px solid transparent;border-radius:11px;padding:6px 8px;background:var(--bt);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);color:inherit;font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1;cursor:pointer;text-align:left;transition:transform .15s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.gcc{pointer-events:auto;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:16px;min-width:0;flex:1 1 0;max-width:calc(50% - 42px);background-color:var(--ta);background-image:linear-gradient(160deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.12) 100%);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);color:var(--tx);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),inset 1px 0 0 rgba(255,255,255,.3),0 8px 24px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.55)}
+.gct{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 2px 3px}
+.gcb{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1.5px solid transparent;border-radius:11px;padding:9px 11px;min-height:36px;background:var(--bt);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);color:inherit;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1;cursor:pointer;text-align:left;transition:transform .15s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.gcb>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gcb:active{transform:scale(.96)}
-.gcb .gcm{display:flex;gap:4px;align-items:center;font-size:8px;font-weight:900}
-.gcb .gcm i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;opacity:.55;background:transparent;display:block;box-sizing:border-box}
+.gcb .gcm{display:flex;gap:6px;align-items:center;font-size:10px;flex:none;font-weight:900}
+.gcb .gcm i{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;opacity:.55;background:transparent;display:block;box-sizing:border-box}
 .gcb .gcm i.on{background:#ef4444;border-color:#fff;opacity:1;box-shadow:0 0 0 1px #ef4444}
 .gcb.sel{background:#fff;color:#0f172a;border-color:#facc15;box-shadow:0 0 0 3px #facc1566,0 6px 14px -6px rgba(0,0,0,.5);transform:scale(1.04);position:relative;z-index:2}
 .gcb.sel .gcm i{opacity:.8}
@@ -349,7 +351,30 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #2563eb;outli
 .gcc{background-color:var(--tc);background-image:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.1) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),inset 1px 0 0 rgba(255,255,255,.3),0 10px 26px -12px rgba(15,23,42,.55)}
 .gcb:not(.sel):not(.out){background-image:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px -5px rgba(15,23,42,.45)}
 .gcb.sel{background-image:linear-gradient(160deg,#fff,rgba(255,255,255,.82))}
+/* LOG largo + barra di scorrimento rapido a destra */
+#log-b .md.lgm{max-width:min(1000px,96vw)!important;width:96vw;padding:14px 16px}
+#log-b .lgbox{display:flex;gap:6px;margin-top:8px}
+#log-b #log-body{flex:1;min-width:0;position:relative;height:calc(100vh - var(--tb,50px) - 215px);min-height:150px;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#log-b #log-body::-webkit-scrollbar{display:none}
+#log-b .lg{font-size:17px;padding:8px 2px}
+#log-b .lg.hi{padding:8px 10px}
+#lg-rail{position:relative;width:44px;flex:none;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#lg-rail .lg-line{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:4px;background:rgba(100,116,139,.35)}
+#lg-thumb{position:absolute;left:3px;right:3px;top:0;height:52px;border-radius:16px;background:rgba(37,99,235,.55);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 6px 16px -6px rgba(15,23,42,.5)}
+#lg-thumb::after{content:'';position:absolute;left:12px;right:12px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(255,255,255,.9);box-shadow:0 -7px 0 rgba(255,255,255,.9),0 7px 0 rgba(255,255,255,.9)}
+#lg-ticks i{position:absolute;right:30px;font-style:normal;font-size:9px;font-weight:900;color:#94a3b8;transform:translateY(-50%);pointer-events:none}
+#lg-ticks i::after{content:'';position:absolute;left:100%;top:50%;width:7px;height:2px;margin-left:2px;background:#94a3b8;border-radius:2px}
+#lg-qlab{position:absolute;right:50px;top:0;padding:6px 12px;border-radius:12px;background:rgba(71,85,105,.88);color:#e2e8f0;font-size:14px;font-weight:900;letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+#lg-qlab.on{opacity:1}
+/* ESPORTA TUTTO */
+.mhx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 6px}
+.mhx>span{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.exall{flex:none;min-height:46px;padding:0 20px;border:1px solid rgba(255,255,255,.6);border-radius:16px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff;background-color:rgba(22,163,74,.9);background-image:linear-gradient(160deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.08) 40%,rgba(255,255,255,0) 65%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 8px 20px -8px rgba(22,163,74,.8);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.exall:active{transform:scale(.96)}
+.exall:disabled{opacity:.7;cursor:wait}
 </style>
+
+
 
 </head>
 <body>
@@ -1390,7 +1415,7 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
     <div class="gf" style="margin:0"><button class="fb" style="background:#dc2626;min-width:90px" onclick="globalUndo()">SI</button><button class="fb" style="background:#16a34a;min-width:90px" onclick="document.getElementById('uov').classList.remove('open')">NO</button></div></div></div>
 </div></div>
 
-<div id="log-b" class="mb" onclick="closeM('log-b')"><div class="md sm" onclick="event.stopPropagation()"><b style="font-size:18px">Lista Log</b><div id="log-body" style="margin-top:8px"></div><div style="text-align:center;margin-top:12px"><button class="fb" style="background:#2563eb" onclick="exportLogPdf()">📄 ESPORTA LISTA LOG</button></div><button class="fb" style="background:#334155;width:100%;margin-top:10px" onclick="closeM('log-b')">Chiudi</button></div></div>
+<div id="log-b" class="mb" onclick="closeM('log-b')"><div class="md sm lgm" onclick="event.stopPropagation()"><b style="font-size:20px">Lista Log</b><div class="lgbox"><div id="log-body"></div><div id="lg-rail"><div class="lg-line"></div><div id="lg-ticks"></div><div id="lg-thumb"></div><div id="lg-qlab"></div></div></div><div style="text-align:center;margin-top:12px"><button class="fb" style="background:#2563eb" onclick="exportLogPdf()">📄 ESPORTA LISTA LOG</button></div><button class="fb" style="background:#334155;width:100%;margin-top:10px" onclick="closeM('log-b')">Chiudi</button></div></div>
 
 <div id="roster-b" class="mb" onclick="closeM('roster-b')"><div class="md sm" onclick="event.stopPropagation()">
   <div id="r-club" style="text-align:center;font-size:20px;font-weight:900;font-style:italic">TEZENIS VERONA</div>
@@ -1442,7 +1467,7 @@ td.bt{border-right:2px solid rgba(15,23,42,.38)}
   <button id="m-t" class="mi" onclick="setMode('torneo')"><span class="ic">🥇</span><span class="tx"><strong>Torneo</strong><small>Tabellino da 15 giocatori</small></span><b>15</b></button>
   <div id="m-st" class="mst"><span>📋 Righe del tabellino</span><div class="stp"><button onclick="chRows(-1)" aria-label="Meno righe">−</button><span id="m-n">12</span><button onclick="chRows(1)" aria-label="Più righe">+</button></div></div>
   <div class="msp"></div>
-  <div class="mh">📤 Esporta</div>
+  <div class="mhx"><span>📤 Esporta</span><button id="exall" type="button" class="exall" onclick="exportAll()">⬇️ ESPORTA TUTTO</button></div>
   <button class="mi" onclick="exportPDF()"><span class="ic">📄</span><span class="tx"><strong id="m-pdf">Esporta PDF</strong><small>Scarica il referto della partita</small></span></button>
   <button class="mi" onclick="closeMenu();exportLogPdf()"><span class="ic">📜</span><span class="tx"><strong>Esporta log</strong><small>Elenco delle azioni in PDF</small></span></button>
   <button class="mi" onclick="closeMenu();exportTabTxt()"><span class="ic">📝</span><span class="tx"><strong>Esporta Tabellino (txt)</strong><small>Tabellino in file di testo</small></span></button>
@@ -1581,10 +1606,10 @@ function openTab(){const was=$('tab-b').classList.contains('open');closeAll();if
 function renderLog(){$('log-body').innerHTML=LOG.slice().reverse().map((l,ri)=>{const oi=LOG.length-1-ri,hi=window.logHi===oi,ht=hi&&l.t?th(l.t):null;const col=l.c?'#16a34a':l.t=='casa'?'#1d4ed8':'inherit';
   let txt;if(l.to)txt=`TIME OUT (${l.to}) ${esc(l.team)}`;else if(l.co)txt=`<span style="color:#dc2626;font-weight:900">${esc(l.lab)}</span> ${esc(l.team)}`;else{let lab=esc(l.lab);if(l.f)lab=`<span style="color:#dc2626;font-weight:900">${lab}</span>`;txt=`N${esc(l.num||'?')} ${esc(capN(l.nm))} ${lab} ${esc(l.team)}`}
   let sc=l.sc;if(l.gain){const[a,b]=sc.split('-');sc=l.t=='casa'?`<b style="color:#dc2626">${a}</b>-${b}`:`${a}-<b style="color:#dc2626">${b}</b>`}
-  return`<div class="lg${hi?' hi':''}" style="color:${hi&&ht?ht.txt:col};${hi&&ht?'background:'+(ht.hex||ht.tab):''}"><span class="d" style="color:${QC[l.q]}">●</span> ${txt} ${sc} ${l.tm}${l.c?' (ANNULLATA)':''}</div>`}).join('')||'Nessuna azione.'}
+  return`<div class="lg${hi?' hi':''}" data-q="${l.q}" style="color:${hi&&ht?ht.txt:col};${hi&&ht?'background:'+(ht.hex||ht.tab):''}"><span class="d" style="color:${QC[l.q]}">●</span> ${txt} ${sc} ${l.tm}${l.c?' (ANNULLATA)':''}</div>`}).join('')||'Nessuna azione.'}
 function openLog(){closeMenu();if(!window.__fxHi)window.logHi=null;window.__fxHi=0;renderLog();$('log-b').classList.add('open')}
 /* esportazioni e intro */
-async function saveFile(blob,name){let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
+async function saveFile(blob,name){if(window._bundle){window._bundle.push({name,blob});return}let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
   if(dl){try{await dl.save({filename:name,data:blob})}catch(e){}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 const fName=(p,x)=>p+'_'+(S.casa.name+'_vs_'+S.ospiti.name).replace(/[^\w\-]+/g,'_')+'.'+x;
@@ -1624,10 +1649,11 @@ function bc(hex){const l=lum(hex);return l<60?'#22c55e':l<130?'#facc15':'#000000
 function qOrd(t){return S[t].roster.filter(p=>p.q5).sort((a,b)=>(a.qo||0)-(b.qo||0)).map(p=>p.id)}
 function qRank(t,id){return qOrd(t).indexOf(id)}
 function qExCol(t){return['Arancione','Rosso','Giallo','Marrone','Rosa'].includes(S[t].theme)?'#7c3aed':'#f97316'}
-const TFM={co:['cf','ALLENATORE 1'],as:['af','ALLENATORE 2'],pa:['bf','PANCHINA']};
+const TFM={co:['cf','ALLENATORE'],as:['af','ALLENATORE'],pa:['bf','PANCHINA']};
+const coLab=(t,k)=>{if(k=='pa')return 'PANCHINA';const nm=String(S[t][k=='co'?'coach':'assistant']||'').trim();return (nm||'ALLENATORE').toUpperCase()+(k=='co'?' (1°)':' (2°)')};
 const canOk=()=>!!(pend&&((tTeam&&tPid)||(pend=='f'&&tCo)));
 function applyTF(t,k){const m=TFM[k],a=S[t][m[0]];if(a[0]&&a[1])return;const i=a[0]?1:0;a[i]=cur;const n=i+1;
-  LOG.push({q:cur,t,co:1,num:'',nm:'',lab:'Fallo tecnico '+m[1]+' ('+n+'T)'+(n==2?' · ESPULSIONE':''),f:true,gain:0,team:S[t].name,sc:scs(),tm:new Date().toLocaleTimeString('it-IT')});
+  LOG.push({q:cur,t,co:1,num:'',nm:'',lab:'Fallo tecnico '+coLab(t,k)+' ('+n+'T)'+(n==2?' · ESPULSIONE':''),f:true,gain:0,team:S[t].name,sc:scs(),tm:new Date().toLocaleTimeString('it-IT')});
   hist.push({team:t,tf:m[0],idx:i,li:LOG.length-1});score2();renderTable();save();if($('log-b').classList.contains('open'))renderLog()}
 function revTF(e){const a=S[e.team][e.tf];if(a)a[e.idx]=false;if(e.li!=null&&LOG[e.li])LOG[e.li].c=1;score2();renderTable();save();if($('log-b').classList.contains('open'))renderLog()}
 function pickCo(t,k){const a=S[t][TFM[k][0]];if(a[0]&&a[1])return;tCo=(tCo&&tCo.t==t&&tCo.k==k)?null:{t,k};if(tCo){tTeam=tPid=null}$('gok').disabled=!canOk();renderCards(false)}
@@ -1636,10 +1662,10 @@ function renderGCo(roster){const el=$('gco');if(!el)return;if(roster||!(gmode=='
   el.style.display='flex';
   el.innerHTML=['casa','ospiti'].map(t=>{const h=th(t),dk=lum(h.hex)<150,tx=dk?'#fff':'#0f172a',bt=dk?'rgba(255,255,255,.2)':'rgba(15,23,42,.12)';
     return`<div class="gcc" style="--tc:${h.hex};--ta:${rgba(h.hex,.62)};--tx:${tx};--bt:${bt}"><div class="gct">${esc(S[t].name)}</div>${['co','as','pa'].map(k=>{const a=S[t][TFM[k][0]],out=a[0]&&a[1],on=tCo&&tCo.t==t&&tCo.k==k;
-    return`<button type="button" class="gcb ${on?'sel':''} ${out?'out':''}" ${out?'disabled':''} onclick="pickCo('${t}','${k}')"><span>${TFM[k][1]}</span><span class="gcm">${out?'ESPULSO':[0,1].map(i=>`<i class="${a[i]?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}).join('')}
+    return`<button type="button" class="gcb ${on?'sel':''} ${out?'out':''}" ${out?'disabled':''} onclick="pickCo('${t}','${k}')"><span>${esc(coLab(t,k))}</span><span class="gcm">${out?'ESPULSO':[0,1].map(i=>`<i class="${a[i]?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}).join('')}
 function renderCards(roster){const col=t=>{const h=th(t);const ps=[...S[t].roster].sort((a,b)=>(isOut(a)-isOut(b))||nk(a.number)-nk(b.number));
   return`<div><div class="th2">${esc(S[t].name)}</div><div class="pcg">${ps.map((p,ix)=>{const n=cnt(p,'f'),out=isOut(p),dk=lum(h.hex)<110,c=bc(h.hex),bgc=ix%2?mix(h.hex,.16):dkn(h.hex,.13);const rk=roster?[...qDraft[t]].indexOf(p.id):qRank(t,p.id);const q=rk>=0;const ec=qExCol(t);const tgt=!roster&&tTeam==t&&tPid==p.id;const tl=pend=='tl_made'||pend=='tl_miss';const ring=(tlRing&&tlRing.t==t&&tlRing.id==p.id)||(tgt&&tl);
-  return`<div class="pc ${tgt?'s':''} ${out?'out':''}" style="background:${bgc};color:${dk?'#fff':'#0f172a'};${q&&!out?`border:5px solid ${rk>=5?ec:c};`:''}" onclick="cardClick('${t}','${p.id}',${out})"><div class="pcn" style="${p.starter?'color:#fde047;':''}">${esc(p.name)}${p.captain?' (C)':''}</div><div class="pcnum ${ring?'ring':''} ${p.exp?'ex':''}" style="--rc:${bc(h.hex)}">${esc(p.number)}</div><div class="pcf">${Array.from({length:n},()=>`<span class="fsq" style="background:${out?'#9ca3af':dk?'#fde047':'#dc2626'}"></span>`).join('')}</div></div>`}).join('')}</div></div>`};
+  return`<div class="pc ${tgt?'s':''} ${out?'out':''}" style="background:${bgc};color:${dk?'#fff':'#0f172a'};${q&&!out?`border:5px solid ${roster&&rk>=5?ec:c};`:''}" onclick="cardClick('${t}','${p.id}',${out})"><div class="pcn" style="${p.starter?'color:#fde047;':''}">${esc(p.name)}${p.captain?' (C)':''}</div><div class="pcnum ${ring?'ring':''} ${p.exp?'ex':''}" style="--rc:${bc(h.hex)}">${esc(p.number)}</div><div class="pcf">${Array.from({length:n},()=>`<span class="fsq" style="background:${out?'#9ca3af':dk?'#fde047':'#dc2626'}"></span>`).join('')}</div></div>`}).join('')}</div></div>`};
   $('gdyn').innerHTML=(roster?`<div style="text-align:center;margin-bottom:8px"><button class="fb" style="background:${infoOn?'#ca8a04':'#475569'};min-width:0;padding:9px 20px" onclick="infoOn=!infoOn;$('ginfo').innerHTML='';renderCards(true)">INFO ${infoOn?'●':'○'}</button></div>`:'')+`<div class="ts">${col('casa')}${col('ospiti')}</div>`;renderGCo(roster)}
 function cardClick(t,id,out){if(gmode=='action'||gmode=='rapido'){if(out)return;if(tlRing&&(pend=='tl_made'||pend=='tl_miss')&&(tlRing.t!=t||tlRing.id!=id))tlRing=null;tTeam=t;tPid=id;tCo=null;$('gok').disabled=!canOk();renderCards(false)}
   else if(gmode=='giocatori'){const p=S[t].roster.find(x=>x.id==id);if(infoOn){$('ginfo').innerHTML=report(t,p);return}const D=qDraft[t];if(D.has(id))D.delete(id);else if(D.size<7&&!out)D.add(id);renderCards(true)}}
@@ -2022,6 +2048,64 @@ function showWelcome(u){const k='sb_w_'+u.n;let seen=false;try{seen=!!localStora
 load();
 document.documentElement.style.setProperty('--tb',$('tbar').offsetHeight+'px');
 _setQ(cur);paint();refreshMenu();
+</script>
+<script>
+(function(){
+  var body=document.getElementById('log-body'),rail=document.getElementById('lg-rail'),thumb=document.getElementById('lg-thumb'),lab=document.getElementById('lg-qlab'),ticks=document.getElementById('lg-ticks');
+  if(!body||!rail)return;
+  var drag=false,holdUntil=0,lastQ=null,hideT=null;
+  var qn=function(q){return q=='OT'?'SUPPLEMENTARE':q.replace('Q','° QUARTO')};
+  function maxS(){return Math.max(0,body.scrollHeight-body.clientHeight)}
+  function sync(){var rh=rail.clientHeight-thumb.offsetHeight,m=maxS(),y=m>0?body.scrollTop/m*rh:0;thumb.style.top=y+'px';lab.style.top=Math.max(0,y+thumb.offsetHeight/2-17)+'px'}
+  function buildTicks(){var h=rail.clientHeight,sh=body.scrollHeight,pq=null,out='';if(sh>0)body.querySelectorAll('.lg').forEach(function(e){var q=e.dataset.q;if(q&&q!==pq){if(pq!==null)out+='<i style="top:'+Math.round(e.offsetTop/sh*h)+'px">'+q+'</i>';pq=q}});ticks.innerHTML=out}
+  function qAt(){var top=body.getBoundingClientRect().top+4,els=body.querySelectorAll('.lg');for(var i=0;i<els.length;i++){if(els[i].getBoundingClientRect().bottom>top)return els[i].dataset.q}return null}
+  function showLab(q,ms){lab.textContent=qn(q);lab.classList.add('on');clearTimeout(hideT);hideT=setTimeout(function(){lab.classList.remove('on')},ms+500)}
+  function move(y){if(Date.now()<holdUntil)return;var r=rail.getBoundingClientRect(),h=thumb.offsetHeight,f=(y-r.top-h/2)/Math.max(1,r.height-h);f=Math.max(0,Math.min(1,f));body.scrollTop=f*maxS();var q=qAt();if(lastQ&&q&&q!==lastQ){holdUntil=Date.now()+2000;showLab(q,2000)}if(q)lastQ=q;sync()}
+  rail.addEventListener('pointerdown',function(e){drag=true;holdUntil=0;lastQ=qAt();try{rail.setPointerCapture(e.pointerId)}catch(x){}move(e.clientY);e.preventDefault()});
+  rail.addEventListener('pointermove',function(e){if(drag)move(e.clientY)});
+  var end=function(){drag=false};
+  rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
+  body.addEventListener('scroll',function(){if(!drag)sync()});
+  function refresh(){sync();buildTicks()}
+  window.lgRefresh=function(){refresh();setTimeout(refresh,80)};
+  var _rl=window.renderLog;if(typeof _rl=='function'){window.renderLog=renderLog=function(){_rl.apply(this,arguments);window.lgRefresh()}}
+  var _ol=window.openLog;if(typeof _ol=='function'){window.openLog=openLog=function(){_ol.apply(this,arguments);window.lgRefresh()}}
+  window.addEventListener('resize',refresh);
+})();
+</script>
+<script>
+(function(){
+  var T=null;function crc(u){if(!T){T=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+  async function makeZip(files){
+    var enc=new TextEncoder(),parts=[],cd=[],off=0,d=new Date(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+    for(var i=0;i<files.length;i++){
+      var data=new Uint8Array(await files[i].blob.arrayBuffer()),nm=enc.encode(files[i].name),cr=crc(data);
+      var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,cr,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+      parts.push(h.buffer,nm,data);
+      var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,cr,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+      cd.push(c.buffer,nm);off+=30+nm.length+data.length}
+    var cs=0;cd.forEach(function(x){cs+=x.byteLength!==undefined?x.byteLength:x.length});
+    var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+    return new Blob(parts.concat(cd,[e.buffer]),{type:'application/zip'})}
+  window.exportAll=async function(){
+    if(window._bundle)return;
+    if(!window.PDFLib){alert('Libreria PDF non caricata: controlla la connessione.');return}
+    var btn=document.getElementById('exall'),B=window._bundle=[],lab=btn.textContent;btn.disabled=true;
+    var wait=function(n){return new Promise(function(r){var t0=Date.now();(function chk(){if(B.length>=n||Date.now()-t0>30000)r();else setTimeout(chk,150)})()})};
+    try{
+      save();
+      B.push({name:'scout_backup_'+new Date().toISOString().slice(0,10)+'.json',blob:new Blob([localStorage.getItem('sbpro1')||'{}'],{type:'application/json'})});
+      var steps=[['Referto PDF',function(){return runExport()}],['Log',function(){return exportLogPdf()}],['Tabellino',function(){return exportTabTxt()}],['Dati giocatori',function(){return exportPlayersPdf()}]];
+      for(var i=0;i<steps.length;i++){btn.textContent='⏳ '+steps[i][0]+' ('+(i+1)+'/5)';try{steps[i][1]()}catch(e){console.error(e)}await wait(i+2)}
+      var seen={},files=B.map(function(f){var n=f.name;if(seen[n]){var k=n.lastIndexOf('.');n=n.slice(0,k)+'_'+seen[n]+n.slice(k);seen[f.name]++}else seen[n]=1;return{name:n,blob:f.blob}});
+      btn.textContent='📦 Creo lo ZIP…';
+      var zip=await makeZip(files);window._bundle=null;
+      await saveFile(zip,fName('Tutto','zip'));
+      toast('Esportati '+files.length+' file in un unico ZIP');closeMenu()
+    }catch(e){console.error(e);alert('Esportazione non riuscita.')}
+    finally{window._bundle=null;btn.disabled=false;btn.textContent=lab}
+  }
+})();
 </script>
 </body>
 </html>

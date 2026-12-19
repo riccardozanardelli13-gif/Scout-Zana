@@ -372,7 +372,23 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #2563eb;outli
 .exall{flex:none;min-height:46px;padding:0 20px;border:1px solid rgba(255,255,255,.6);border-radius:16px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff;background-color:rgba(22,163,74,.9);background-image:linear-gradient(160deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.08) 40%,rgba(255,255,255,0) 65%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 8px 20px -8px rgba(22,163,74,.8);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .exall:active{transform:scale(.96)}
 .exall:disabled{opacity:.7;cursor:wait}
+.gcr{display:flex;gap:6px}
+.gcr .gcb{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:10px 4px;min-height:64px;text-align:center}
+.gcr .gcb>span:first-child{max-width:100%;font-size:11.5px}
+.gcr .gcb .gcm{justify-content:center}
+/* pannello tecnici compatto */
+#ag~.sp #gco{margin-top:4px;gap:8px}
+.gcc{gap:2px;padding:4px;border-radius:12px}
+.gct{font-size:9px;padding:0 2px 1px;letter-spacing:.04em}
+.gcr{gap:4px}
+.gcr .gcb{min-height:38px;padding:4px 3px;gap:3px;border-radius:9px}
+.gcr .gcb>span:first-child{font-size:9.5px}
+.gcb .gcm{gap:4px}
+.gcb .gcm i{width:13px;height:13px;border-width:2px}
+.gcb .gcm{font-size:8px}
 </style>
+
+
 
 
 
@@ -1650,7 +1666,7 @@ function qOrd(t){return S[t].roster.filter(p=>p.q5).sort((a,b)=>(a.qo||0)-(b.qo|
 function qRank(t,id){return qOrd(t).indexOf(id)}
 function qExCol(t){return['Arancione','Rosso','Giallo','Marrone','Rosa'].includes(S[t].theme)?'#7c3aed':'#f97316'}
 const TFM={co:['cf','ALLENATORE'],as:['af','ALLENATORE'],pa:['bf','PANCHINA']};
-const coLab=(t,k)=>{if(k=='pa')return 'PANCHINA';const nm=String(S[t][k=='co'?'coach':'assistant']||'').trim();return (nm||'ALLENATORE').toUpperCase()+(k=='co'?' (1°)':' (2°)')};
+const coLab=(t,k)=>k=='pa'?'PANCHINA':'ALLENATORE 1';
 const canOk=()=>!!(pend&&((tTeam&&tPid)||(pend=='f'&&tCo)));
 function applyTF(t,k){const m=TFM[k],a=S[t][m[0]];if(a[0]&&a[1])return;const i=a[0]?1:0;a[i]=cur;const n=i+1;
   LOG.push({q:cur,t,co:1,num:'',nm:'',lab:'Fallo tecnico '+coLab(t,k)+' ('+n+'T)'+(n==2?' · ESPULSIONE':''),f:true,gain:0,team:S[t].name,sc:scs(),tm:new Date().toLocaleTimeString('it-IT')});
@@ -1661,8 +1677,8 @@ const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)
 function renderGCo(roster){const el=$('gco');if(!el)return;if(roster||!(gmode=='action'||gmode=='rapido')||pend!='f'){el.style.display='none';el.innerHTML='';return}
   el.style.display='flex';
   el.innerHTML=['casa','ospiti'].map(t=>{const h=th(t),dk=lum(h.hex)<150,tx=dk?'#fff':'#0f172a',bt=dk?'rgba(255,255,255,.2)':'rgba(15,23,42,.12)';
-    return`<div class="gcc" style="--tc:${h.hex};--ta:${rgba(h.hex,.62)};--tx:${tx};--bt:${bt}"><div class="gct">${esc(S[t].name)}</div>${['co','as','pa'].map(k=>{const a=S[t][TFM[k][0]],out=a[0]&&a[1],on=tCo&&tCo.t==t&&tCo.k==k;
-    return`<button type="button" class="gcb ${on?'sel':''} ${out?'out':''}" ${out?'disabled':''} onclick="pickCo('${t}','${k}')"><span>${esc(coLab(t,k))}</span><span class="gcm">${out?'ESPULSO':[0,1].map(i=>`<i class="${a[i]?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}).join('')}
+    return`<div class="gcc" style="--tc:${h.hex};--ta:${rgba(h.hex,.62)};--tx:${tx};--bt:${bt}"><div class="gct">${esc(S[t].name)}</div><div class="gcr">${['co','pa'].map(k=>{const a=S[t][TFM[k][0]],out=a[0]&&a[1],on=tCo&&tCo.t==t&&tCo.k==k;
+    return`<button type="button" class="gcb ${on?'sel':''} ${out?'out':''}" ${out?'disabled':''} onclick="pickCo('${t}','${k}')"><span>${esc(coLab(t,k))}</span><span class="gcm">${out?'ESPULSO':[0,1].map(i=>`<i class="${a[i]?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div></div>`}).join('')}
 function renderCards(roster){const col=t=>{const h=th(t);const ps=[...S[t].roster].sort((a,b)=>(isOut(a)-isOut(b))||nk(a.number)-nk(b.number));
   return`<div><div class="th2">${esc(S[t].name)}</div><div class="pcg">${ps.map((p,ix)=>{const n=cnt(p,'f'),out=isOut(p),dk=lum(h.hex)<110,c=bc(h.hex),bgc=ix%2?mix(h.hex,.16):dkn(h.hex,.13);const rk=roster?[...qDraft[t]].indexOf(p.id):qRank(t,p.id);const q=rk>=0;const ec=qExCol(t);const tgt=!roster&&tTeam==t&&tPid==p.id;const tl=pend=='tl_made'||pend=='tl_miss';const ring=(tlRing&&tlRing.t==t&&tlRing.id==p.id)||(tgt&&tl);
   return`<div class="pc ${tgt?'s':''} ${out?'out':''}" style="background:${bgc};color:${dk?'#fff':'#0f172a'};${q&&!out?`border:5px solid ${roster&&rk>=5?ec:c};`:''}" onclick="cardClick('${t}','${p.id}',${out})"><div class="pcn" style="${p.starter?'color:#fde047;':''}">${esc(p.name)}${p.captain?' (C)':''}</div><div class="pcnum ${ring?'ring':''} ${p.exp?'ex':''}" style="--rc:${bc(h.hex)}">${esc(p.number)}</div><div class="pcf">${Array.from({length:n},()=>`<span class="fsq" style="background:${out?'#9ca3af':dk?'#fde047':'#dc2626'}"></span>`).join('')}</div></div>`}).join('')}</div></div>`};

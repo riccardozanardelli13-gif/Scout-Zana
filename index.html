@@ -2116,10 +2116,44 @@ _setQ(cur);paint();refreshMenu();
       var seen={},files=B.map(function(f){var n=f.name;if(seen[n]){var k=n.lastIndexOf('.');n=n.slice(0,k)+'_'+seen[n]+n.slice(k);seen[f.name]++}else seen[n]=1;return{name:n,blob:f.blob}});
       btn.textContent='📦 Creo lo ZIP…';
       var zip=await makeZip(files);window._bundle=null;
-      await saveFile(zip,fName('Tutto','zip'));
-      toast('Esportati '+files.length+' file in un unico ZIP');closeMenu()
+      closeMenu();
+      zipDialog(zip,fName('Tutto','zip'),files.length)
     }catch(e){console.error(e);alert('Esportazione non riuscita.')}
     finally{window._bundle=null;btn.disabled=false;btn.textContent=lab}
+  }
+  /* Finestra finale: salvataggio/condivisione con un tocco dell'utente
+     (iOS/Android permettono Condividi e Scarica solo da un tocco diretto,
+     non dopo una lunga elaborazione automatica). */
+  function zipDialog(zip,name,n){
+    var old=document.getElementById('zipdlg');if(old)old.remove();
+    var url=URL.createObjectURL(zip),file=null,canShare=false;
+    try{file=new File([zip],name,{type:'application/zip'});canShare=!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]}))}catch(e){}
+    var o=document.createElement('div');o.id='zipdlg';
+    o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)';
+    var bs='display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:14px;border:0;border-radius:14px;font:800 16px system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none;cursor:pointer;';
+    var mb=(zip.size/1048576).toFixed(1);
+    o.innerHTML='<div style="background:#fff;color:#111;border-radius:20px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4);font-family:system-ui,-apple-system,sans-serif">'
+      +'<div style="font-size:18px;font-weight:900;margin-bottom:4px">✅ ZIP pronto</div>'
+      +'<div style="font-size:13px;color:#555;word-break:break-all"></div>'
+      +'<div id="zipmsg" style="font-size:13px;color:#16a34a;min-height:18px;margin-top:6px"></div>'
+      +(canShare?'<button type="button" id="zipsh" style="'+bs+'background:#2563eb;color:#fff">📤 Condividi / Salva su File</button>':'')
+      +'<a id="zipdl" style="'+bs+'background:#16a34a;color:#fff" href="'+url+'" download="'+name.replace(/"/g,'')+'">⬇️ Scarica ZIP</a>'
+      +'<button type="button" id="zipcl" style="'+bs+'background:#e5e7eb;color:#111">Chiudi</button></div>';
+    o.firstChild.childNodes[1].textContent=name+' · '+n+' file · '+mb+' MB';
+    document.body.appendChild(o);
+    var msg=function(t,bad){var m=document.getElementById('zipmsg');if(m){m.style.color=bad?'#dc2626':'#16a34a';m.textContent=t}};
+    var close=function(){o.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)};
+    document.getElementById('zipcl').onclick=close;
+    var sh=document.getElementById('zipsh');
+    if(sh)sh.onclick=async function(){
+      try{await navigator.share({files:[file],title:name});msg('Fatto ✔')}
+      catch(e){if(e&&e.name!=='AbortError')msg('Condivisione non riuscita: usa “Scarica ZIP”',true)}
+    };
+    document.getElementById('zipdl').onclick=async function(ev){
+      var dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
+      if(dl){ev.preventDefault();try{await dl.save({filename:name,data:zip});msg('Salvato ✔')}catch(e){msg('Salvataggio non riuscito',true)}return}
+      msg('Download avviato. Se non parte, usa “Condividi / Salva su File”.');
+    };
   }
 })();
 </script>
